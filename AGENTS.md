@@ -52,8 +52,7 @@ skills only when applicable or requested, never the entire catalog.
 ## Execution and verification
 
 Intelligent delegation and explicit cheaper worker model selection are authorized.
-Allowed workers: `gpt-6.1-sol`, `gpt-6-luna` only. Sol means GPT-6.1 Sol;
-`gpt-6-astra` and `gpt-6-sol` are prohibited, including fallbacks.
+Workers and fallbacks: `gpt-6.2-sol` and `gpt-6-luna` only. Astra is excluded.
 Select model capability and reasoning effort as independent axes for the initial
 route and every reassessment. Model choice answers which capability profile/ceiling
 the work needs; effort answers how much inference, search and verification that

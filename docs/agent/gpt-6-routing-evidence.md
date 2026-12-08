@@ -1,11 +1,26 @@
-# GPT-6 delegation evidence (updated 2026-09-30)
+# GPT-6 delegation evidence (updated 2026-11-21)
 
-## Current GPT-6.1 Sol evidence
+## GPT-6.2 Sol release evidence
+
+The November 17 release added Sol 6.2 and Astra 6.2 to Codex. The eligible
+Portfolio workers are GPT-6.2 Sol and GPT-6 Luna. Astra figures are
+published comparisons. [Codex release notes](https://learn.chatgpt.com/docs/whats-new/gpt-62-astra-sol)
+
+On FrontierCode 2.0, which grades changes to real repositories against
+maintainer merge standards, OpenAI reports Sol 6.2 within 0.5 points of
+Astra 6.2 at roughly one-fifth the cost with both at max effort. On
+OpenAI’s long-horizon GDPval v2 evaluation, Sol 6.2 improved by 5.3 points
+over Sol 6.1. These results cover different workloads and give no direct
+Luna comparison. They support considering Sol for substantive work. Use
+task evidence to choose effort. Benchmark costs cannot establish local
+Codex usage or latency.
+[OpenAI GPT-6.2 evaluations](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
+
+## Historical GPT-6.1 Sol evidence (2026-09-30)
 
 Source: [Introducing GPT-6.1 Sol](https://openai.com/index/introducing-gpt-6-1-sol/).
-Active choices are GPT-6.1 Sol and GPT-6 Luna only. GPT-6 Astra and GPT-6 Sol
-are disallowed; Astra chart values are reference comparators only. The September 23 matrix contains historical
-comparators, never eligible routes.
+These tables preserve the original model labels and harnesses. The Sol 6.1
+results apply to that retired generation.
 
 The table transcribes exact rendered SVG point `aria-label` values inspected
 2026-09-30 with Playwright. Use the full labels' precision, not the rounded

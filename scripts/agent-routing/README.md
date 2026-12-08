@@ -16,7 +16,7 @@ Every covered `spawn_agent` / `Agent` call must explicitly set `model`,
 `reasoning_effort`, and `fork_turns`. Its message must contain exactly one block:
 
 ```text
-<routing>{"schema_version":2,"scope":"...","work_class":"implementation","uncertainty":"...","consequences":"...","acceptance":["..."],"model_demand":{"requirements":["..."],"rationale":"...","evidence":["..."]},"effort_demand":{"reasoning_shape":"...","rationale":"...","evidence":[]},"allocation":{"phase":"initial","previous":null},"capabilities":["node:test"],"model":"gpt-6.1-sol","reasoning_effort":"medium"}</routing>
+<routing>{"schema_version":2,"scope":"...","work_class":"implementation","uncertainty":"...","consequences":"...","acceptance":["..."],"model_demand":{"requirements":["..."],"rationale":"...","evidence":["..."]},"effort_demand":{"reasoning_shape":"...","rationale":"...","evidence":[]},"allocation":{"phase":"initial","previous":null},"capabilities":["node:test"],"model":"gpt-6.2-sol","reasoning_effort":"medium"}</routing>
 ```
 
 Schema version 2 treats the axes independently. `model_demand` describes required
@@ -35,13 +35,14 @@ effort-specific evidence. Evidence for one axis cannot satisfy the other. Luna
 supports effort through max; Sol supports through ultra. No cheap-model
 failure is required before a justified stronger initial allocation.
 
-The supported model list is explicit: GPT-6 Luna and GPT-6.1 Sol only.
-Sol in current guidance means `gpt-6.1-sol`. `gpt-6-astra`, `gpt-6-sol` and GPT-5.6 models,
-including Terra, are prohibited for new routes and fallbacks.
+The supported model list is explicit: GPT-6 Luna and GPT-6.2 Sol only.
+The allowlist excludes Astra (including GPT-6.2 Astra), Terra, and retired Sol versions.
+The same list applies to declared previous allocations. Start a fresh initial
+allocation when replacing a retired worker.
 Use capability and effort demands together; choose Sol initially when warranted.
 Luna's model and effort range are unchanged. Astra benchmark points are reference
 comparators only. Report a capability limit if neither allowed model suffices.
-See `docs/agent/gpt-6-routing-evidence.md` for the SVG point values and limits.
+See `docs/agent/gpt-6-routing-evidence.md` for current and historical benchmark results.
 Validation and audit logging share the evaluator's model list. Runtime inventory
 changes still require reviewing this list; it is not discovered automatically.
 

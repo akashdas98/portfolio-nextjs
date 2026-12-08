@@ -40,7 +40,7 @@ function routing(overrides = {}) {
     },
     allocation: { phase: "initial", previous: null },
     capabilities: ["node:test"],
-    model: "gpt-6.1-sol",
+    model: "gpt-6.2-sol",
     reasoning_effort: "medium",
     ...overrides,
   };
@@ -63,6 +63,11 @@ function event(decision = routing(), overrides = {}) {
   };
 }
 
+const FORBIDDEN_MODELS = [
+  "gpt-6.1-sol", "gpt-6.2-astra", "gpt-6-astra", "gpt-6-sol", "gpt-6.1-terra",
+  "gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna", "constructor", "toString",
+];
+
 function runHook(input, args = []) {
   return spawnSync(process.execPath, [hookPath, ...args], {
     input: typeof input === "string" ? input : JSON.stringify(input),
@@ -71,7 +76,7 @@ function runHook(input, args = []) {
 }
 
 test("malformed and unknown routing decisions are denied", () => {
-  assert.deepEqual([...SUPPORTED_MODELS], ["gpt-6-luna", "gpt-6.1-sol"]);
+  assert.deepEqual([...SUPPORTED_MODELS], ["gpt-6-luna", "gpt-6.2-sol"]);
   assert.equal(evaluateDecision(null).allowed, false);
   assert.equal(evaluateDecision(routing({ surprise: true })).allowed, false);
   assert.equal(evaluateDecision(routing({ model: "unknown-model" })).allowed, false);
@@ -85,7 +90,7 @@ test("malformed and unknown routing decisions are denied", () => {
 test("forbidden models are denied in initial routes, hooks, audits, and declared previous allocations", async () => {
   const dir = await mkdtemp(join(tmpdir(), "routing-forbidden-test-"));
   try {
-    for (const model of ["gpt-6-astra", "gpt-6-sol", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna"]) {
+    for (const model of FORBIDDEN_MODELS) {
       const forbidden = routing({ model });
       const initial = evaluateDecision(forbidden);
       assert.equal(initial.allowed, false, model);
@@ -143,7 +148,7 @@ test("legacy, unsupported, and insufficient axis declarations are denied clearly
 test("work_class is descriptive and all supported model-effort pairs pass with axis evidence", () => {
   const supportedPairs = new Set();
   for (const work_class of ["routine", "implementation", "complex"]) {
-    for (const model of ["gpt-6-luna", "gpt-6.1-sol"]) {
+    for (const model of ["gpt-6-luna", "gpt-6.2-sol"]) {
       for (const reasoning_effort of ["low", "medium", "high", "xhigh", "max", "ultra"]) {
         if (model === "gpt-6-luna" && reasoning_effort === "ultra") continue;
         const decision = routing({
@@ -166,10 +171,10 @@ test("work_class is descriptive and all supported model-effort pairs pass with a
 });
 
 test("GPT-6 tiers preserve independent evidence and support reassessment in both directions", () => {
-  const sol = routing({ model: "gpt-6.1-sol" });
+  const sol = routing({ model: "gpt-6.2-sol" });
   assert.equal(evaluateDecision({ ...sol, model_demand: { ...sol.model_demand, evidence: [] } }).allowed, false);
   assert.equal(evaluateDecision({ ...sol, reasoning_effort: "high" }).allowed, false);
-  for (const [model, previousModel] of [["gpt-6.1-sol", "gpt-6-luna"], ["gpt-6-luna", "gpt-6.1-sol"]]) {
+  for (const [model, previousModel] of [["gpt-6.2-sol", "gpt-6-luna"], ["gpt-6-luna", "gpt-6.2-sol"]]) {
     const decision = routing({ model, allocation: {
       phase: "reassessment",
       previous: { model: previousModel, reasoning_effort: "medium" },
@@ -184,13 +189,13 @@ test("GPT-6 tiers preserve independent evidence and support reassessment in both
 
 test("initial and all four reassessment transitions validate independently", () => {
   const cases = [
-    ["model-only", "gpt-6-luna", "medium", "gpt-6.1-sol", "medium"],
-    ["model-only", "gpt-6.1-sol", "medium", "gpt-6-luna", "medium"],
-    ["effort-only", "gpt-6.1-sol", "low", "gpt-6.1-sol", "medium"],
-    ["effort-only", "gpt-6.1-sol", "high", "gpt-6.1-sol", "medium"],
-    ["both", "gpt-6-luna", "low", "gpt-6.1-sol", "medium"],
-    ["both", "gpt-6.1-sol", "high", "gpt-6-luna", "low"],
-    ["neither", "gpt-6.1-sol", "medium", "gpt-6.1-sol", "medium"],
+    ["model-only", "gpt-6-luna", "medium", "gpt-6.2-sol", "medium"],
+    ["model-only", "gpt-6.2-sol", "medium", "gpt-6-luna", "medium"],
+    ["effort-only", "gpt-6.2-sol", "low", "gpt-6.2-sol", "medium"],
+    ["effort-only", "gpt-6.2-sol", "high", "gpt-6.2-sol", "medium"],
+    ["both", "gpt-6-luna", "low", "gpt-6.2-sol", "medium"],
+    ["both", "gpt-6.2-sol", "high", "gpt-6-luna", "low"],
+    ["neither", "gpt-6.2-sol", "medium", "gpt-6.2-sol", "medium"],
   ];
   assert.equal(evaluateDecision(routing()).transition, "initial");
   for (const [transition, model, reasoning_effort, previousModel, previousEffort] of cases) {
@@ -213,7 +218,7 @@ test("initial and all four reassessment transitions validate independently", () 
 });
 
 test("each changed reassessment axis requires its own evidence, including downgrades", () => {
-  const previous = { model: "gpt-6.1-sol", reasoning_effort: "high" };
+  const previous = { model: "gpt-6.2-sol", reasoning_effort: "high" };
   const allocation = { phase: "reassessment", previous, trigger: "Diagnosis is complete." };
   const modelDowngrade = evaluateDecision(routing({
     model: "gpt-6-luna",
@@ -227,7 +232,7 @@ test("each changed reassessment axis requires its own evidence, including downgr
   assert.match(modelDowngrade.reasons.join(" "), /model reassessment/);
 
   const effortDowngrade = evaluateDecision(routing({
-    model: "gpt-6.1-sol",
+    model: "gpt-6.2-sol",
     reasoning_effort: "medium",
     allocation,
     effort_demand: { ...routing().effort_demand, evidence: [] },
@@ -304,8 +309,8 @@ test("all session restoration sources inject the same concise parent policy", ()
   }
   for (const boundary of [
     /delegation is authorized at any effort/,
-    /Only gpt-6\.1-sol and gpt-6-luna are eligible/,
-    /gpt-6-astra, gpt-6-sol, and obsolete models are forbidden/,
+    /Eligible workers and fallbacks: gpt-6-luna and gpt-6\.2-sol only/,
+    /Astra and obsolete models are forbidden/,
     /Select model and reasoning effort independently/,
     /model-only, effort-only, both, or neither, in either direction/,
     /new task evidence/,
@@ -343,10 +348,10 @@ test("targeted logging failure denies; successful audit contains no prompt", asy
     assert.match(failed.stdout, /audit write failed/);
 
     const auditPath = join(dir, "audit.jsonl");
-    const passed = runHook(event(routing({ model: "gpt-6.1-sol" })), ["--audit", auditPath]);
+    const passed = runHook(event(routing({ model: "gpt-6.2-sol" })), ["--audit", auditPath]);
     assert.equal(passed.stdout, "");
     const record = JSON.parse(await readFile(auditPath, "utf8"));
-    assert.equal(record.model, "gpt-6.1-sol");
+    assert.equal(record.model, "gpt-6.2-sol");
     assert.deepEqual(Object.keys(record), ["session_id", "tool_use_id", "model", "reasoning_effort", "reasons"]);
     assert.doesNotMatch(JSON.stringify(record), /Do the task/);
   } finally {
@@ -577,7 +582,7 @@ test("parent launcher validates then passes fixed model, effort, JSON mode, and 
     assert.equal(launched.status, 0, launched.stderr);
     const capture = JSON.parse(await readFile(capturePath, "utf8"));
     assert.deepEqual(capture.args, [
-      "exec", "--model", "gpt-6.1-sol", "--config", 'model_reasoning_effort="medium"', "--json", "-",
+      "exec", "--model", "gpt-6.2-sol", "--config", 'model_reasoning_effort="medium"', "--json", "-",
     ]);
     assert.equal(capture.input, "Stubbed parent task.");
   } finally {
@@ -605,7 +610,7 @@ test("parent launcher rejects bad routes and alternate launch options before spa
     assert.equal(denied.status, 2);
     await assert.rejects(readFile(capturePath));
 
-    for (const model of ["gpt-6-astra", "gpt-6-sol", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna"]) {
+    for (const model of FORBIDDEN_MODELS) {
       for (const forbidden of [
         routing({ model }),
         routing({ allocation: {

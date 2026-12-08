@@ -1,11 +1,9 @@
 # Delegation system: current policy and upgrade entrypoint
 
 **Use this document when choosing a worker model/effort or changing the agent
-system.** The active workers are GPT-6.1 Sol and GPT-6 Luna only.
-`Sol` in active guidance means GPT-6.1 Sol (`gpt-6.1-sol`). GPT-6 Sol
-(`gpt-6-sol`) and GPT-6 Astra (`gpt-6-astra`) are prohibited for project
-delegation, including fallbacks. Luna and its low-through-max effort range
-are unchanged. The aim is
+system.** Eligible workers and fallbacks are GPT-6.2 Sol (`gpt-6.2-sol`)
+and GPT-6 Luna (`gpt-6-luna`). The project excludes Astra, including
+`gpt-6.2-astra`, and older Sol versions. The aim is
 accepted completion with the least total task cost consistent with required
 capability, reliability, latency, permissions and review effort. Token price or
 benchmark score alone does not optimize that outcome. Preserve the independent
@@ -43,16 +41,11 @@ model-demand and effort-demand decisions and schema-version-2 routing contract i
 4. **Compare viable model–effort pairs.** Only after steps 2–3, use analogous
    evaluations to see whether another pair could meet the same acceptance bar at
    lower total cost. Compare the outcome gap, cost per accepted task, latency and
-   review burden, not per-token price alone. The September 30 charts strengthen
-   GPT-6.1 Sol's candidacy for substantive workflows and show effort is not
-   uniformly beneficial. Luna remains a candidate for bounded, reviewable work;
-   its model and prior evidence are unchanged. The new charts omit Luna, so they
-   do not establish current Luna-versus-Sol crossings. Astra values are reference
-   comparators only, never routing options for this project. The
-   exact cross-effort points and evaluation limits are in
-   `docs/agent/gpt-6-routing-evidence.md`. Small score differences are not proof
-   of a real advantage when uncertainty is unreported. Benchmark task costs are
-   API estimates, not Codex subscription or this repository's measured cost.
+   review burden. Consult the [routing evidence](gpt-6-routing-evidence.md).
+   The GPT-6.2 release supports Sol for substantive workflows and provides
+   no direct comparison with Luna across reasoning efforts. Use comparable
+   completed work when choosing between them. Published API benchmarks do
+   not establish local savings or a default reasoning effort.
 5. **Commit the route and reassess at a meaningful boundary.** Record separate
    model and effort reasons/evidence, the acceptance checks, and the selected
    capabilities in the v2 routing block. Prefer `fork_turns: "none"` with a focused
@@ -154,7 +147,39 @@ do not treat a model rename or new graph as the whole upgrade.
    generic benchmark evidence. A local hook remains an advisory guardrail; hard
    parent/descendant and spending enforcement requires a protected runtime.
 
-## GPT-6.1 Sol upgrade (2026-09-30)
+## GPT-6.2 Sol upgrade (2026-11-21)
+
+GPT-6.2 Sol replaces GPT-6.1 Sol in the worker registry and SessionStart
+policy. The Codex 0.171.0 model catalog and spawn interface list Sol 6.2
+from low through ultra and Luna from low through max. The user-level
+default already selects Sol 6.2. The project keeps its Sol/Luna eligibility
+policy, with Astra 6.2 available for benchmark comparison.
+
+Schema v2, independent capability and effort decisions, the silent prompt
+hook, and existing hook registrations continue to apply. The allowlist
+also applies to declared previous allocations. To replace a retired
+worker, make a fresh initial allocation under the current policy.
+
+The parent handles this bounded change directly. The capability demand
+is tracing the registry into routing decisions, audit output, and launch
+arguments. The reasoning effort is focused on checking version-specific
+evidence and exercising the affected paths. A worker handoff would repeat
+that trace. Acceptance covers all 11 eligible pairs, rejection of retired
+Sol and both Astra generations, SessionStart policy, memory and lifecycle.
+
+Verification on November 21: all 28 routing, lifecycle and memory tests
+passed. The local guard accepts all 11 eligible pairs and rejects retired
+Sol, both Astra generations, Terra, and inherited object property names.
+The same registry drives model validation, audit filtering and the
+SessionStart model list. A fresh Codex app-server inspection found all
+three project hooks trusted with no project hook errors. SessionStart
+output was verified through the hook command for startup, resume, clear
+and compaction. This session loaded the previous injected allowlist, so
+live Sol 6.2 worker execution and live spawn interception were unverified.
+
+[Codex release notes](https://learn.chatgpt.com/docs/whats-new/gpt-62-astra-sol)
+
+## Historical GPT-6.1 Sol upgrade (2026-09-30)
 
 This upgrade record predates the same-day Sol/Luna restriction and policy-delivery
 streamlining above. Current project eligibility overrides earlier comparisons.
@@ -211,7 +236,7 @@ harness context; minimal worker history does not eliminate that context. Detaile
 prompt traces were not loaded into agent context. This run tests the changed
 architecture boundary, not frontend behavior or protected runtime governance.
 
-Current sources: [GPT-6.1 Sol evaluations](https://openai.com/index/introducing-gpt-6-1-sol/),
+Sources for the September upgrade: [GPT-6.1 Sol evaluations](https://openai.com/index/introducing-gpt-6-1-sol/),
 [OpenAI model selection](https://developers.openai.com/api/docs/guides/model-selection),
 [GPT-6 model guidance](https://developers.openai.com/api/docs/guides/latest-model),
 and [GPT-6 Sol and Luna evaluations](https://openai.com/index/introducing-gpt-6-sol-and-luna/).

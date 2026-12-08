@@ -26,25 +26,13 @@ history, duplicate work and empty polling.
 
 ## Adaptive routing implementation
 
-2026-09-30 GPT-6.1 Sol upgrade: the active routing evaluator and launch guard accept
-only `gpt-6.1-sol` and `gpt-6-luna`. Astra and `gpt-6-sol` are prohibited,
-including fallbacks; Sol in current guidance means GPT-6.1 Sol. Existing effort limits stay the
-same in this Codex spawn tool: Sol supports low through ultra; Luna
-supports low through max. The current API model pages separately document
-effort only through max; this guard models the Codex tool contract.
-Model and effort evidence gates, reassessment rules, and work-class independence
-are unchanged. Historical GPT-5.6 routes below are records, not current options.
-
-OpenAI's GPT-6.1 Sol charts supersede old Sol comparisons. Higher effort
-is not uniformly better. Luna's eligibility, effort range and previous evidence
-are unchanged; it is absent from the new graphs. Astra is a comparator only.
-The current matrix, historical baselines,
-evaluation context and routing implications are in
-`docs/agent/gpt-6-routing-evidence.md`. Select both axes for the actual task;
-these API-priced benchmark results do not establish local Codex savings.
-Sources:
-https://openai.com/index/introducing-gpt-6-1-sol/
-https://developers.openai.com/api/docs/guides/latest-model
+2026-11-21 GPT-6.2 Sol upgrade. The registry, SessionStart policy and launch
+guard accept `gpt-6.2-sol` and `gpt-6-luna` only. Codex Sol effort runs
+from low through ultra, and Luna effort runs from low through max. The
+project excludes all versions of Astra. Model and effort evidence,
+reassessment, and schema v2 continue to govern each allocation. See the
+[upgrade record](delegation-system.md#gpt-62-sol-upgrade-2026-11-21) and
+[routing evidence](gpt-6-routing-evidence.md).
 
 2026-09-30 delivery streamlining: SessionStart restores the compact routing
 policy at startup/resume/clear/compact; UserPromptSubmit is a silent compatibility

@@ -1,9 +1,9 @@
-const MODEL_CLASS = Object.freeze({
-  "gpt-6-luna": "luna",
-  "gpt-6.1-sol": "sol",
-});
+const MODEL_CLASS = new Map([
+  ["gpt-6-luna", "luna"],
+  ["gpt-6.2-sol", "sol"],
+]);
 
-export const SUPPORTED_MODELS = Object.freeze(Object.keys(MODEL_CLASS));
+export const SUPPORTED_MODELS = Object.freeze([...MODEL_CLASS.keys()]);
 
 const EFFORTS = new Set(["low", "medium", "high", "xhigh", "max", "ultra"]);
 const HIGH_EFFORTS = new Set(["high", "xhigh", "max", "ultra"]);
@@ -109,7 +109,7 @@ export function evaluateDecision(decision) {
     }
   }
 
-  const modelClass = MODEL_CLASS[decision.model];
+  const modelClass = MODEL_CLASS.get(decision.model);
   if (!modelClass) reasons.push("unknown or missing model");
   if (!EFFORTS.has(decision.reasoning_effort)) reasons.push("unknown or missing reasoning_effort");
 
@@ -145,14 +145,15 @@ export function evaluateDecision(decision) {
       } else {
         const previous = decision.allocation.previous;
         unknownFields(previous, PREVIOUS_ALLOCATION_FIELDS, "allocation.previous", reasons);
-        if (!MODEL_CLASS[previous.model]) reasons.push("allocation.previous has unknown or missing model");
+        const previousModelClass = MODEL_CLASS.get(previous.model);
+        if (!previousModelClass) reasons.push("allocation.previous has unknown or missing model");
         if (!EFFORTS.has(previous.reasoning_effort)) {
           reasons.push("allocation.previous has unknown or missing reasoning_effort");
         }
-        if (MODEL_CLASS[previous.model] === "luna" && previous.reasoning_effort === "ultra") {
+        if (previousModelClass === "luna" && previous.reasoning_effort === "ultra") {
           reasons.push("allocation.previous uses unsupported Luna ultra reasoning effort");
         }
-        if (MODEL_CLASS[previous.model] && EFFORTS.has(previous.reasoning_effort)) {
+        if (previousModelClass && EFFORTS.has(previous.reasoning_effort)) {
           const modelChanged = previous.model !== decision.model;
           const effortChanged = previous.reasoning_effort !== decision.reasoning_effort;
           transition = modelChanged && effortChanged
@@ -267,7 +268,7 @@ export function evaluatePreToolUse(event) {
 }
 
 export const PARENT_POLICY = [
-  "Autonomous economical delegation is authorized at any effort. Only gpt-6.1-sol and gpt-6-luna are eligible; gpt-6-astra, gpt-6-sol, and obsolete models are forbidden.",
+  `Autonomous economical delegation is authorized at any effort. Eligible workers and fallbacks: ${SUPPORTED_MODELS.join(" and ")} only. Astra and obsolete models are forbidden.`,
   "Follow docs/agent/delegation-system.md and scripts/agent-routing/README.md. Assess task capability, reasoning work, consequences, and reviewability first; compare viable pairs using relevant benchmarks and completed-task evidence. Benchmarks do not classify task difficulty or alone trigger reassessment.",
   "Select model and reasoning effort independently: capability profile/ceiling versus inference, search, and verification within it. Work class is descriptive; stronger models need not use higher effort, and effort cannot repair a capability mismatch. Record separate reasons and evidence initially and reassess remaining work from new task evidence: model-only, effort-only, both, or neither, in either direction. Never force cheap-model failure or claim unmeasured savings.",
   "Use installed capabilities first; discover missing ones only for concrete task benefit. Install only reviewed, pinned trusted sources within existing permissions; credentials, account consent, expanded access, protected configuration, and external writes require actual authorization. Preserve scope, requirements, approvals, and acceptance; report unavailable capabilities and use an in-scope fallback.",
