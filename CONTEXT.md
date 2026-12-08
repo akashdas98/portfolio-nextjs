@@ -1,34 +1,42 @@
 # Portfolio Context
 
-Updated: 2026-09-30. Read `AGENTS.md`.
+Updated: 2026-12-08. Read `AGENTS.md`.
 
 ## Current Task
 
-- Objective: correct iPad interactive-glow blur at normal scale while preserving touch movement, visuals and native gestures; retain documented Safari inertial-input limitation.
-- Scope/approval: user says continue after native-browser limitation diagnosis. Fix interactive glow quality (static background fine), preserving bounded resources/native gestures and all geometry/palettes. Prior release authorization covers verified commit/push/deploy; promotions verified complete. Do not blindly enlarge full-region raster allocations.
-- Status: Parent feature complete. iPad reports clearer glow and good responsiveness; application63fa2d2 pushed and Vercel Production6751873312 succeeded. Live output/public routes verified. Safari inertial-tap limitation documented and accepted for proceeding.
-- Completed: bounded shared mask/tone density and420px output budget correct iPad glow sharpness; release evidence in docs/releases/v2-touch-quality.md. Prior first-paint correction remains live at e4ab9ef. Touch correction implemented: plain viewport-band geometry prefetch (zero new raster allocation) and release/new-contact boundary preservation. Production build/TypeScript,66 affected unit tests, Chromium/WebKit input/slow-network edge/new-band checks and touch-capable WebKit first-paint variants passed; see docs/releases/v2-touch-delivery.md.
-- Verification: prior PCB first-paint correction remains verified (docs/releases/v2-pcb-first-paint.md). New first-touch latency: live Chromium304ms (HTTP285ms), WebKit810ms (HTTP509ms), local Chromium28ms (HTTP7ms, worker2ms); same-region repeats11ms/57ms. This supports a live geometry-wait boundary, not enlarged raster warmup. Release/new-contact beforeRAF reproduced lost activation; boundary flush now passes Chromium/WebKit. Physical momentum-scroll confirmation remains required; browser reproduction does not prove the reported device gesture.
-- Allocation: reuse Sol-high read-only quality architecture diagnosis; parent owns baseline browser pixel/timing inspection. Model demand: mask/decorated/output sampling, exact geometry and resource invariants (prior pipeline/lifecycle work supports Sol). Effort demand: trace losses and compare coherent bounded fixes; neither axis changes for remaining quality reasoning. No implementation until evidence/recommendation review.
-- Acceptance: prefetch bounded plain geometry for visible contact buckets before contact/on viewport change, zero new raster allocation; preserve one active/one preparing decorated region, density, halo/flame/trails/hold6s/native pan/pinch/hybrid/reduced motion and atomic PCB-before-UI. Lifecycle release/cancel cannot be overwritten by a new contact beforeRAF; verify fresh/repeated/edge/new-band contacts and actual-device scrolling follow-up.
-- Remaining: follow the ordered task table below. No unfinished feature work. Application and release evidence committed/pushed; retain the verified production outcome. Build/TS,48 affected plus3 diagnostic tests, Chromium/WebKit density/movement/trails/lifecycle/project-impact and physical iPad checks pass. Live six-variant840px output, four public routes/canonical URLs and production diagnostic404 verified. LAN dev remains clean on3000. Preserve native input limitation; contact/admin follow-ups remain in Known Issues.
+- Objective: implement the agreed testimonials first draft, including public presentation and admin management. Owner: docs/testimonials-feature.md on feature/testimonials.
+- Status: Parent review active in the task order on feature/testimonials.
+- Completed: Separated the testimonials draft from the independent maintenance changes.
+- Scope/approval: local first-draft code, design and migration authorized. Testimonials database/Storage promotion awaiting user approval; local branch commit authorized; no remote writes, push or deployment. Cleanup completed.
+- Verification: 34 focused tests passed, and the live PCB gzip response decoded and parsed. Remote database/Storage unverified.
+- Remaining: follow the ordered task table below.
 
-| Order | PCB feature task | State | Exit condition |
+| Order | Task | State | Exit condition |
 | ---: | --- | --- | --- |
-| 1 | Correct parent/subtask tracking and resume order | done | Current Task, workflow and checker agree. |
-| 2 | Resolve remaining static performance evidence | done | Native iPad zoom accepted; backing estimate is not measured memory. |
-| 3 | Verify final interaction correction | done | Hybrid/reduced-motion production checks passed; preserve behavior. |
-| 4 | Branch regression and handoff review | done | Prior focused checks/build/LAN checks passed. |
-| 5 | Inverse artwork underlay | done | Slow trial removed; same-color CSS slight darkening accepted. |
-| 6 | EDD color and PCB regeneration review | done | User approved all; three paired artwork/document promotions remotely verified. |
-| 7 | v2 checks, commit, push and deploy | done | v2.0.0 at b0bc73b pushed, tagged and deployed; live loading defect reopened below. |
-| 8 | Correct live PCB first paint | done | Visible PCB appears together before UI, belowfold preparation/interaction preserved; production/live verified. |
-| 9 | Touch delivery and native scroll diagnosis | done | Delivery correction deployed; inertial-tap browser limitation demonstrated, retained and user accepted proceeding. |
-| 10 | iPad interactive glow sharpness | done | Physical iPad clearer/responsive; bounded density, build, production deployment and live variants verified. |
+| 1 | Clean up untracked work | done | Upwork retained/ignored, other untracked files removed, candidate dependencies unwired. |
+| 2 | Design testimonials feature | done | Agreed public layout, admin editor and optional LinkedIn profile saved in docs/testimonials-feature.md. |
+| 3 | Implement agreed testimonials design | done | Separated 4:5 frames, no arrows/dots and affected checks complete. |
+| 4 | Review first draft and enable persistence | active | User design review, approved remote migration and authenticated database/Storage/cache verification. |
+
+Loading investigation is deferred. User-reported >10s visible skeleton followed by content before PCB remains unresolved; earlier checks did not reproduce that natural sequence. The local candidate and untracked investigation reports were removed at user request. Retained release records: docs/releases/2026-11-06-public-loading.md and docs/releases/2026-11-08-loading-correction.md. Existing ignored diagnostic artifacts were not changed.
+
+### Previous completed Upwork drafting (preserve)
+
+- Three Catalog offers, proposed terms, FAQs, setup and media briefs saved in `docs/upwork-project-catalog-guide.md`. Text-led EDD/leads profile covers saved as v2 in `docs/upwork-media/`; v1 retained, prompts/review in `docs/upwork-media/README.md`. Covers are 1448x1086, under2MB, with explanations/three features/smaller graphics. Pending: commercial review, reuse rights, remaining diagrams/demos/Catalog covers, editor entry and publication. No Upwork writes or live transactions performed. Preserve Horecah feature-only contribution and lead-activity wording.
+
+### Previous completed recovery (preserve)
+
+- 2026-10-16: user-approved Supabase recovery complete. Linked project restored from INACTIVE to ACTIVE_HEALTHY through authenticated Management API without content/schema/deployment changes or credential disclosure. Anonymous published reads HTTP200; three case-study schemas, six approved SVG hashes, and three production routes verified. Existing contact/admin and browser limitations remain below.
+
+### Previous completed feature (preserve)
+
+- PCB parent feature and all ten delivery tasks complete. iPad glow physically accepted as clearer/responsive; application63fa2d2 deployed successfully. Bounded shared mask/tone density and 420px output budget preserve geometry, palettes, native gestures, one active/one preparing region and reduced motion. See docs/releases/v2-touch-quality.md.
+- First-paint atomic PCB-before-UI correction remains live; plain visible-band geometry prefetch adds no raster allocation. Release/new-contact boundary flushing preserves lifecycle events. Build/TypeScript, affected unit tests, Chromium/WebKit slow-network, fresh/repeated/edge/new-band and hybrid/reduced-motion checks passed. See docs/releases/v2-pcb-first-paint.md and docs/releases/v2-touch-delivery.md.
+- Physical iPad confirmed Safari momentum-scroll taps can produce no input; limitation documented and user accepted proceeding. Preserve native scrolling/pinch, contact movement, halo/flame/trails and six-second hold/fade; do not enlarge full-region rasters blindly. Prior release authorization covered verified commit/push/deploy; all three CMS promotions verified complete. No unfinished feature work; contact/admin follow-ups remain below.
 
 ### Routing task outcome (preserve)
 
-2026-09-30: Sol/Luna only; independent allocation axes retained. Prompt hook silent; session restoration/guard retained. 26 routing/lifecycle and two memory tests passed; live Sol-medium/Luna-low metadata and three trusted hooks verified. Live spawn interception, savings and protected gateway remain unverified. See `docs/agent/delegation-system.md`.
+2026-11-21: GPT-6.2 Sol and GPT-6 Luna only. Registry, launch guard and session policy verified with 28 tests and three trusted hooks. Live Sol 6.2 worker execution and spawn interception unverified. Prior evidence and upgrade scope: `docs/agent/delegation-system.md`.
 
 ### Previous task outcome (preserve)
 
@@ -38,7 +46,7 @@ Accepted PCB redesign separates static snapshots, native desktop SVG and bounded
 
 | Area | Status / evidence | Next action or reopening condition |
 | --- | --- | --- |
-| Agent memory | Sol/Luna, independent routing and progressive context preserved | Hook trust verified; interception/savings/gateway unverified. |
+| Agent memory | Sol 6.2/Luna, independent routing and progressive context | Three trusted hooks; live Sol 6.2 spawn, interception and savings unverified. |
 | Product/site | App Router portfolio, admin/contact; senior full-stack and practical UI/UX positioning | Preserve design and required interactions; `docs/agent/architecture.md`. |
 | Public data | Anonymous cached published reads, website-only fallback, validated database-only case studies | Preserve invalidation after admin mutations and availability semantics. |
 | Delivery Intelligence promotion | verified complete | 2026-09-30 anonymous document and paired Storage hashes verified; `docs/releases/v2-promotion.md`. |
@@ -47,18 +55,21 @@ Accepted PCB redesign separates static snapshots, native desktop SVG and bounded
 | PCB artwork/rendering | Four new approved compositions; home repository-owned, studies Storage-owned | Preserve geometry/lens pairs, opaque diagrams and one responsive composition. |
 | Reveal motion | CSS first entrance; JS owns initially below-fold targets at 94% line | Preserve progressive enhancement, route rebinding and reduced motion. |
 | Admin/auth/contact | Implemented; full authenticated browser edit review pending | Local Resend key rejected; verify production sender/env. Gmail unbuilt. |
-| Identity/deployment | Metadata/source origin `https://freebirdakash.vercel.app`; existing host returned 200 | First-paint application2ffdfaa Vercel Production success; all four live routes and atomic/UI sequence verified. |
-| Dependencies | Next 16.3.7 pinned; Node 24.18.0; zero production audit vulnerabilities | Build/TypeScript pass; obsolete baseUrl removed, relative aliases retained. |
-| Runtime/build | Fresh production build and Chromium/WebKit checks pass; one clean LAN dev writer on 3000 | Clean LAN restored at 192.168.0.101:3000; HTML and 17 CSS/JS assets and cache policies passed. Next agentRules:false prevents framework AGENTS mutation; fresh config build passes. |
-| Git/GitHub | Private `akashdas98/portfolio-nextjs`; all v2 application changes pushed to main | v2.0.0 baseline b0bc73b; first-paint correction2ffdfaa pushed/deployed with separate release notes. |
-| Main push gate | All three registry entries remotely verified complete; gate installed | Validate pushed commit; downgrade before any future local CMS iteration. |
+| Identity/deployment | `https://freebirdakash.vercel.app`; loadingdf3ef16deployed | Vercel Production7634051604success; native preload, paint/failure, four routes and cache identity pass. |
+| Dependencies | Local Next16.4.6/zod4.6.7/source-map-js1.2.2 retained; candidate-only esbuild removed | Prior audit/build evidence is historical. Live PCB gzip and JSON parsing verified; manual compression retained. |
+| Runtime/build | Observed dev listener0.0.0.0:3000 PID25092; launcher unknown | Validated via127.0.0.1, .next/dev only. Reinspect before build/process changes. |
+| Git/GitHub | Public `akashdas98/portfolio-nextjs`; Maintenance on main; draft on feature/testimonials | Native candidate removed locally on 2026-11-17; Upwork drafts ignored. No push or deployment. |
+| Main push gate | Testimonials setup pending; fail-closed gate installed | No main push until all pending CMS setup is remotely verified. |
+| Testimonials promotion | awaiting user approval | Draft on feature/testimonials; database/Storage migration not applied. |
 | Future Work/products | Direction approved in principle, implementation deferred | `docs/work-and-products-overhaul.md`; start only when requested. |
 
 ## Known Issues
 
+- Natural long-skeleton/split-appearance failure remains unresolved. Candidate and untracked investigation reports removed at user request on 2026-11-17; no complete-fix claim.
+
 - Safari/WebKit can withhold touch/pointer events for a tap during native momentum scrolling; controlled physical iPad capture demonstrated missing input. Native scrolling/pinch preserved; no guessed coordinates/custom scrolling. Browser limitation remains; docs/releases/v2-touch-delivery.md.
 
-- Next and compatible transitive advisory fixes are applied: zero production audit findings. Other latest ranges remain floating; obsolete next lint is not a valid check on this Next version. TypeScript baseUrl removed and fresh build passes.
+- Nov10 dependency advisories fixed locally with fresh zero production audit; live deployment remains prior version until release. Next lint remains invalid; TypeScript baseUrl removed.
 - Mojibake was reported; read UTF-8 and distinguish terminal display before editing.
 - Local Resend credentials failed HTTP401; production sender/env and full admin login/edit browser verification pending. Direct email fallback preserved. Supabase historical success does not replace live evidence.
 - LAN uses intentional `192.168.0.*`; inspect actual listeners/assets/cache, never trust saved processes. .next is single-writer. Git access uses safe-directory, never ACL changes.
@@ -66,16 +77,20 @@ Accepted PCB redesign separates static snapshots, native desktop SVG and bounded
 
 ## Next Recommended Steps
 
+Switch to feature/testimonials to resume at task 4. Review the local homepage at `/#testimonials`, then obtain approval before applying the remote migration. See the restart checkpoint in `docs/testimonials-feature.md`. Loading investigation remains deferred and unresolved.
+
 1. Retain production contact sender verification and full authenticated admin login/edit review as follow-up work; direct email fallback remains available.
 2. Monitor renewed PCB crashes, blanking, drag lag or unacceptable zoom softness. First-paint correction is live verified; preserve atomic viewport publication before UI and belowfold preparation. See docs/releases/v2-pcb-first-paint.md.
 3. Keep Work/products and Gmail implementation deferred until explicitly requested.
 
 ## Recent Changes
 
+- 2026-11-18: User-requested portrait/editorial revision on the actual homepage. Shared renderer now uses a featured first quote and framed photos/initials; three optimized fictional portraits added. No remote writes; docs/testimonials-feature.md and docs/testimonial-portrait-assets.md own evidence/prompts.
+
+- 2026-11-17: Testimonials first draft implemented with optional LinkedIn, responsive public cards, shared editor preview, admin controls and local migration. Build/TS, six tests and browser checks pass. Remote setup awaiting approval; docs/testimonials-feature.md owns evidence and next steps.
+
+- 2026-10-16: User-authorized Supabase restore completed from INACTIVE to ACTIVE_HEALTHY through shell Management API using saved CLI authentication. Anonymous documents/schema, six approved artwork hashes, and all three live case-study routes verified; no content, schema or deployment changes.
+
 - 2026-09-30: iPad glow quality corrected and physically accepted; application63fa2d2 deployed, live six-variant output/four routes verified. Shared bounded density removes viewport/tone sampling losses; source geometry/static renderer preserved. Build/TS and targeted browser/tests pass; native inertial-tap browser limitation documented. See docs/releases/v2-touch-quality.md.
 
 - 2026-09-30: First-paint correction2ffdfaa deployed/live verified: visible PCB together before UI, belowfold preparation preserved. Build,57 affected tests, Chromium/WebKit five-variant sequence checks, four-route interaction/scroll/resize and bounded API/failure checks pass. See docs/releases/v2-pcb-first-paint.md.
-
-- 2026-09-30: User approved all promotion and v2 commit/push/deploy. Three documents/six SVGs remotely verified, seed/migration aligned and local project overrides removed. See promotion evidence.
-- 2026-09-30: v2 application/config deployed at 5e987e7; four live public routes/artwork and touch verified. Build/TypeScript, 81 affected tests plus browser pixel test, 20 local Chromium/WebKit render checks, zero production audit vulnerabilities and clean LAN/cache checks pass. v2 notes/tag publication follows. Sender verification remains unresolved (local HTTP401).
-- 2026-09-30: Four seedless PCB pairs regenerated with requested scale/density/run controls. Home installed and project pairs now promoted; generation measurements/seeds and raw source remain ignored audit evidence.
