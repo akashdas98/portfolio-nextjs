@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 
 export const registryPath = "docs/agent/cms-promotion-status.json";
 const zero = "0".repeat(40);
+const testimonialPaths = ["lib/testimonials", "supabase/migrations/20261117010000_create_testimonials.sql"];
 
 export function parseMainUpdates(input) {
   const updates = [];
@@ -18,7 +19,7 @@ export function parseMainUpdates(input) {
   return updates;
 }
 
-export function validateRegistry(raw) {
+export function validateRegistry(raw, requiredProjects = []) {
   let registry;
   try { registry = JSON.parse(raw); } catch { throw new Error("promotion registry is not valid JSON"); }
   if (registry?.schema_version !== 1 || !Array.isArray(registry.projects) || registry.projects.length === 0) {
@@ -37,20 +38,31 @@ export function validateRegistry(raw) {
     }
     if (item.status !== "verified complete") incomplete.push(`${item.project}: ${item.status}`);
   }
+  for (const project of requiredProjects) {
+    if (!seen.has(project)) incomplete.push(`${project}: missing promotion record`);
+  }
   if (incomplete.length) throw new Error(`headless-CMS promotion is incomplete:\n- ${incomplete.join("\n- ")}`);
 }
 
-export function checkPush(input, readAtCommit) {
+export function checkPush(input, readAtCommit, requiredAtCommit = () => []) {
   for (const update of parseMainUpdates(input)) {
     if (update.localSha === zero || update.localRef === "(delete)") throw new Error("deleting main is blocked");
-    validateRegistry(readAtCommit(update.localSha));
+    validateRegistry(readAtCommit(update.localSha), requiredAtCommit(update.localSha));
   }
+}
+
+function requiredProjectsAtCommit(sha) {
+  const paths = execFileSync("git", ["ls-tree", "-r", "--name-only", sha, "--", ...testimonialPaths], { encoding: "utf8" });
+  return paths.trim() ? ["Testimonials"] : [];
 }
 
 function main() {
   try {
-    checkPush(fs.readFileSync(0, "utf8"), (sha) =>
-      execFileSync("git", ["show", `${sha}:${registryPath}`], { encoding: "utf8" }));
+    checkPush(
+      fs.readFileSync(0, "utf8"),
+      (sha) => execFileSync("git", ["show", `${sha}:${registryPath}`], { encoding: "utf8" }),
+      requiredProjectsAtCommit,
+    );
   } catch (error) {
     console.error(`Blocked main push: ${error instanceof Error ? error.message : String(error)}`);
     process.exitCode = 1;

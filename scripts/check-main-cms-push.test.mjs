@@ -16,6 +16,12 @@ test("incomplete promotion blocks main", () => {
   const pending = JSON.stringify({ schema_version: 1, projects: [{ project: "Delivery", status: "awaiting user approval" }] });
   assert.throws(() => checkPush(line(), () => pending), /promotion is incomplete/);
 });
+test("CMS code or a migration requires its registry entry after a merge", () => {
+  assert.throws(
+    () => checkPush(line(), () => verified, () => ["Testimonials"]),
+    /Testimonials: missing promotion record/,
+  );
+});
 test("invalid registries fail closed", () => {
   assert.throws(() => validateRegistry("{"), /valid JSON/);
   assert.throws(() => validateRegistry('{"schema_version":1,"projects":[]}'), /contain projects/);

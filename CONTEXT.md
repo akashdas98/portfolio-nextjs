@@ -1,9 +1,10 @@
 # Portfolio Context
 
-Updated: 2026-12-08. Read `AGENTS.md`.
+Updated: 2026-12-09. Read `AGENTS.md`.
 
 ## Current Task
 
+- 2026-12-09 revamp saved locally on `feature/client-revamp` (`f23361a`). `/client-preview` keeps the accepted hero and edited copy. Layout and mocked enquiry passed. Pre-edit copy remains in `.preview/client-copy-before-story/`. Website case proof pending.
 - Objective: implement the agreed testimonials first draft, including public presentation and admin management. Owner: docs/testimonials-feature.md on feature/testimonials.
 - Status: Parent review active in the task order on feature/testimonials.
 - Completed: Separated the testimonials draft from the independent maintenance changes.
@@ -55,12 +56,11 @@ Accepted PCB redesign separates static snapshots, native desktop SVG and bounded
 | PCB artwork/rendering | Four new approved compositions; home repository-owned, studies Storage-owned | Preserve geometry/lens pairs, opaque diagrams and one responsive composition. |
 | Reveal motion | CSS first entrance; JS owns initially below-fold targets at 94% line | Preserve progressive enhancement, route rebinding and reduced motion. |
 | Admin/auth/contact | Implemented; full authenticated browser edit review pending | Local Resend key rejected; verify production sender/env. Gmail unbuilt. |
-| Identity/deployment | `https://freebirdakash.vercel.app`; loadingdf3ef16deployed | Vercel Production7634051604success; native preload, paint/failure, four routes and cache identity pass. |
-| Dependencies | Local Next16.4.6/zod4.6.7/source-map-js1.2.2 retained; candidate-only esbuild removed | Prior audit/build evidence is historical. Live PCB gzip and JSON parsing verified; manual compression retained. |
-| Runtime/build | Observed dev listener0.0.0.0:3000 PID25092; launcher unknown | Validated via127.0.0.1, .next/dev only. Reinspect before build/process changes. |
+| Identity/deployment | `https://freebirdworks.com`; `3886c8f` on `release/freebirdworks-domain` | Vercel `dpl_8wdR9ffUaKHVbuAeTPbN6mCAXkuv`; Next 16.3.7. Live canonical/OG, sitemap/robots, PCB gzip and old 307 verified. |
+| Dependencies | Active Next16.3.7 matches pushed main; Zod4.6.7 and source-map-js1.2.2 retained | Pushed PCB route verified with one gzip layer and identity parity. |
+| Runtime/build | 2026-12-09 detached dev :3000 PID29292; :3001 stopped | LAN homepage, demo, 17 assets and PCB JSON healthy; four PCB routes verified Dec 8. Reinspect before process changes. |
 | Git/GitHub | Public `akashdas98/portfolio-nextjs`; Maintenance on main; draft on feature/testimonials | Native candidate removed locally on 2026-11-17; Upwork drafts ignored. No push or deployment. |
-| Main push gate | Testimonials setup pending; fail-closed gate installed | No main push until all pending CMS setup is remotely verified. |
-| Testimonials promotion | awaiting user approval | Draft on feature/testimonials; database/Storage migration not applied. |
+| Main push gate | Fail-closed check of outgoing CMS dependencies | Testimonials code or migration requires a verified registry entry. |
 | Future Work/products | Direction approved in principle, implementation deferred | `docs/work-and-products-overhaul.md`; start only when requested. |
 
 ## Known Issues
@@ -85,6 +85,8 @@ Switch to feature/testimonials to resume at task 4. Review the local homepage at
 
 ## Recent Changes
 
+- 2026-12-08: Client preview reuses site components and omits PCB. Direct implementation fit one route and shared defaults. Original proof strip and alternating bands retained. Website-first hero and five offers use buyer keywords including landing pages, lead capture, and CRM integrations. TypeScript, four browser widths and six CTA routes passed; earlier no-JS and mocked submission checks passed. Homepage and demo outer row lines removed and checked at four widths; table header divider checked with local fixture. No publish or CMS writes.
+
 - 2026-11-18: User-requested portrait/editorial revision on the actual homepage. Shared renderer now uses a featured first quote and framed photos/initials; three optimized fictional portraits added. No remote writes; docs/testimonials-feature.md and docs/testimonial-portrait-assets.md own evidence/prompts.
 
 - 2026-11-17: Testimonials first draft implemented with optional LinkedIn, responsive public cards, shared editor preview, admin controls and local migration. Build/TS, six tests and browser checks pass. Remote setup awaiting approval; docs/testimonials-feature.md owns evidence and next steps.
@@ -92,5 +94,3 @@ Switch to feature/testimonials to resume at task 4. Review the local homepage at
 - 2026-10-16: User-authorized Supabase restore completed from INACTIVE to ACTIVE_HEALTHY through shell Management API using saved CLI authentication. Anonymous documents/schema, six approved artwork hashes, and all three live case-study routes verified; no content, schema or deployment changes.
 
 - 2026-09-30: iPad glow quality corrected and physically accepted; application63fa2d2 deployed, live six-variant output/four routes verified. Shared bounded density removes viewport/tone sampling losses; source geometry/static renderer preserved. Build/TS and targeted browser/tests pass; native inertial-tap browser limitation documented. See docs/releases/v2-touch-quality.md.
-
-- 2026-09-30: First-paint correction2ffdfaa deployed/live verified: visible PCB together before UI, belowfold preparation preserved. Build,57 affected tests, Chromium/WebKit five-variant sequence checks, four-route interaction/scroll/resize and bounded API/failure checks pass. See docs/releases/v2-pcb-first-paint.md.
