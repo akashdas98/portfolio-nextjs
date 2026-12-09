@@ -124,11 +124,11 @@ The optional final argument to `prepare:pcb-background` overrides the default `4
 
 ## Before deployment
 
-1. Confirm `https://freebirdakash.vercel.app` in `app/layout.tsx`, `app/sitemap.ts`, and `app/robots.ts` still matches the production domain.
+1. Confirm the production origin in `lib/site.ts` matches `https://freebirdworks.com`. The app uses it for metadata, the sitemap, and `robots.txt`.
 2. Add a custom Open Graph image if desired.
 3. Verify the sender domain in Resend.
 4. Configure Supabase environment variables if the admin panel or lead capture should be active.
-5. The connected Vercel project deploys pushes to `main` at `https://freebirdakash.vercel.app`. Verify the exact Git SHA through the Vercel GitHub deployment status and check the public routes/assets after completion. Other Node-compatible hosts require their own configuration.
+5. The connected Vercel project deploys pushes to `main` at `https://freebirdworks.com`. Vercel forwards `https://freebirdakash.vercel.app` to the custom domain. Verify the deployed Git SHA, public routes and assets, and the redirect from a case-study URL. Other Node-compatible hosts require their own configuration.
 
 ## Design direction
 

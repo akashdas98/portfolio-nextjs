@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { PublicAnimations } from "@/components/PublicAnimations";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const developmentFreshnessScript = `
@@ -9,7 +10,7 @@ window.addEventListener("pageshow", (event) => {
 `;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://freebirdakash.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   applicationName: "Akash Das",
   title: {
     default: "Akash Das — Senior Software Engineer",
