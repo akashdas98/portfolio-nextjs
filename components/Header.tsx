@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 
 const links = [
-  ["Work", "/#work"],
   ["Services", "/#services"],
+  ["Who It’s For", "/#who-its-for"],
+  ["Work", "/#work"],
   ["About", "/#about"],
 ] as const;
 
@@ -41,7 +42,7 @@ export function Header() {
       <div className="shell header-inner">
         <a href="/#top" className="brand" aria-label="Akash Das, back to top">
           <span className="brand-name">Akash Das</span>
-          <span className="brand-role">Software Engineer</span>
+          <span className="brand-role">Full-stack Web Developer</span>
         </a>
 
         <button
@@ -69,7 +70,7 @@ export function Header() {
             </a>
           ))}
           <a className="nav-cta" href="/#contact" onClick={() => setOpen(false)}>
-            Start a Conversation
+            Discuss Your Project
           </a>
         </nav>
       </div>

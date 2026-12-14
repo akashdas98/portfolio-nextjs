@@ -1,10 +1,11 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { budgetRanges, serviceTypes, type BudgetCurrency, type ServiceType } from "@/lib/contact";
 import { CircuitUnderlay } from "./CircuitUnderlay";
 
 type Status = "idle" | "sending" | "success" | "error";
-type FieldName = "name" | "email" | "company" | "message" | "budget";
+type FieldName = "name" | "email" | "company" | "serviceType" | "message" | "budget";
 type FieldErrors = Partial<Record<FieldName | "form", string>>;
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -12,6 +13,8 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 function getValue(formData: FormData, field: FieldName) {
   return String(formData.get(field) ?? "").trim();
 }
+
+const maxMessageLength = 5000;
 
 function validateContactForm(formData: FormData) {
   const errors: FieldErrors = {};
@@ -41,8 +44,8 @@ function validateContactForm(formData: FormData) {
 
   if (values.message.length < 20) {
     errors.message = "Share at least 20 characters about the project.";
-  } else if (values.message.length > 5000) {
-    errors.message = "Message must be 5000 characters or fewer.";
+  } else if (values.message.length > maxMessageLength) {
+    errors.message = `Message must be ${maxMessageLength} characters or fewer.`;
   }
 
   if (values.budget.length > 100) {
@@ -52,10 +55,27 @@ function validateContactForm(formData: FormData) {
   return { errors, values };
 }
 
-export function ContactForm() {
+export function ContactForm({
+  messageLabel = "What needs to move forward?",
+  enquiry,
+  submitLabel = "Send Project Brief",
+}: {
+  messageLabel?: string;
+  enquiry?: {
+    defaultServiceType: ServiceType;
+    servicePrompts: Partial<Record<ServiceType, string>>;
+    budgetCurrency: BudgetCurrency;
+  };
+  submitLabel?: string;
+} = {}) {
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [selectedServiceType, setSelectedServiceType] = useState(enquiry?.defaultServiceType);
+  const servicePrompt = selectedServiceType && enquiry?.servicePrompts[selectedServiceType];
+  const projectPrompt = servicePrompt ?? messageLabel;
+  const currency = enquiry?.budgetCurrency ?? "INR";
+  const currencySymbol = currency === "INR" ? "₹" : "$";
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -81,6 +101,7 @@ export function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...values,
+          serviceType: selectedServiceType,
           website: String(formData.get("website") ?? ""),
         }),
       });
@@ -94,6 +115,7 @@ export function ContactForm() {
       }
 
       form.reset();
+      setSelectedServiceType(enquiry?.defaultServiceType);
       setStatus("success");
       setMessage("Message sent. I'll get back to you shortly.");
     } catch (error) {
@@ -159,14 +181,34 @@ export function ContactForm() {
           </strong>
         ) : null}
       </label>
+      {enquiry ? (
+        <label className={errors.serviceType ? "has-error" : undefined}>
+          <span id="contact-service-type-label"><CircuitUnderlay size="compact">Service type</CircuitUnderlay></span>
+          <select
+            name="serviceType"
+            value={selectedServiceType}
+            onChange={(event) => setSelectedServiceType(event.target.value as ServiceType)}
+            aria-labelledby="contact-service-type-label"
+            aria-invalid={Boolean(errors.serviceType)}
+            aria-describedby={errors.serviceType ? "contact-service-type-error" : undefined}
+          >
+            {serviceTypes.map((type) => <option key={type}>{type}</option>)}
+          </select>
+          {errors.serviceType ? (
+            <strong id="contact-service-type-error" className="field-error">
+              {errors.serviceType}
+            </strong>
+          ) : null}
+        </label>
+      ) : null}
       <label className={errors.message ? "has-error" : undefined}>
-        <span><CircuitUnderlay size="compact">What needs to move forward?</CircuitUnderlay></span>
+        <span><CircuitUnderlay size="compact">{projectPrompt}</CircuitUnderlay></span>
         <textarea
           name="message"
           rows={6}
           required
           minLength={20}
-          maxLength={5000}
+          maxLength={maxMessageLength}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "contact-message-error" : undefined}
           suppressHydrationWarning
@@ -178,13 +220,14 @@ export function ContactForm() {
         ) : null}
       </label>
       <label className={errors.budget ? "has-error" : undefined}>
-        <span>
-          <CircuitUnderlay size="compact">Budget range</CircuitUnderlay>
+        <span id="contact-budget-label">
+          <CircuitUnderlay size="compact">{enquiry ? `Budget range (${currencySymbol})` : "Budget range"}</CircuitUnderlay>
           <em><CircuitUnderlay size="compact">optional</CircuitUnderlay></em>
         </span>
         <select
           name="budget"
           defaultValue=""
+          aria-labelledby="contact-budget-label"
           aria-invalid={Boolean(errors.budget)}
           aria-describedby={errors.budget ? "contact-budget-error" : undefined}
           suppressHydrationWarning
@@ -192,10 +235,11 @@ export function ContactForm() {
           <option value="" disabled>
             Select a range
           </option>
-          <option>Under INR 50,000</option>
-          <option>INR 50,000-INR 1,50,000</option>
-          <option>INR 1,50,000-INR 5,00,000</option>
-          <option>INR 5,00,000+</option>
+          {budgetRanges[currency].map((range) => (
+            <option key={range} value={range}>
+              {enquiry ? range.replaceAll(`${currency} `, currencySymbol).replace("-", "–") : range}
+            </option>
+          ))}
           <option>Not defined yet</option>
         </select>
         {errors.budget ? (
@@ -215,7 +259,7 @@ export function ContactForm() {
       />
       <div className="form-footer">
         <button className="button button-primary" type="submit" disabled={status === "sending"}>
-          {status === "sending" ? "Sending..." : "Send Project Brief"}
+          {status === "sending" ? "Sending..." : submitLabel}
         </button>
         <p className={`form-status ${status}`} aria-live="polite">
           <CircuitUnderlay size="compact">{errors.form || message}</CircuitUnderlay>

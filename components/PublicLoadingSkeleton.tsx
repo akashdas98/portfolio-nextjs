@@ -1,5 +1,6 @@
 type PublicStartupSkeletonProps = {
   kind?: "home" | "case-study";
+  eyebrow?: string;
   projectName?: string;
   title?: string;
   summary?: string;
@@ -9,6 +10,7 @@ type PublicStartupSkeletonProps = {
 /** Inert paint only: canonical content and its entrance retain sole ownership. */
 export function PublicStartupSkeleton({
   kind = "home",
+  eyebrow = kind === "home" ? "Senior Software Engineer · Full-Stack Web Development" : "Case study",
   projectName = "Project case study",
   title = kind === "home"
     ? "Clean, reliable web products built end to end."
@@ -34,7 +36,7 @@ export function PublicStartupSkeleton({
         )}
         <span
           className="eyebrow public-skeleton-text"
-          data-skeleton-text={caseStudy ? "Case study" : "Senior Software Engineer · Full-Stack Web Development"}
+          data-skeleton-text={eyebrow}
         />
         {caseStudy && <span className="case-project-name public-skeleton-text" data-skeleton-text={projectName} />}
         <div className="public-skeleton-title public-skeleton-text" data-skeleton-text={title} />

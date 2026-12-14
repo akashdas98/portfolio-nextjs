@@ -13,6 +13,7 @@ Use:
 - Soft off-white primary text.
 - Muted cool-grey secondary text.
 - Low-contrast borders.
+- Open tables and row lists use dividers between rows, including between table headers and body rows. Omit borders and generated lines above the first row and below the last row.
 - One restrained icy-blue, steel-blue, or desaturated-cyan accent.
 - Typography-led hierarchy.
 - Spacious but purposeful layouts.

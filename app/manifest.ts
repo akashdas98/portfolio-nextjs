@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Akash Das — Senior Software Engineer",
+    name: "Akash Das — Full-stack Web Developer",
     short_name: "Akash Das",
     description:
-      "Clean, reliable websites and web applications built end to end.",
+      "Website design, custom web apps, SaaS MVPs, and CRM integrations.",
     start_url: "/",
     scope: "/",
     display: "standalone",

@@ -1,10 +1,10 @@
 # Portfolio Context
 
-Updated: 2026-12-09. Read `AGENTS.md`.
+Updated: 2026-12-11. Read `AGENTS.md`.
 
 ## Current Task
 
-- 2026-12-09 revamp saved locally on `feature/client-revamp` (`f23361a`). `/client-preview` keeps the accepted hero and edited copy. Layout and mocked enquiry passed. Pre-edit copy remains in `.preview/client-copy-before-story/`. Website case proof pending.
+- Dec 14 homepage rollout approved. Revamp moved to `/` with PCB, proof strip and localized enquiry. Next 16.3.7 build, 53 checks and desktop/mobile smoke passed. Pending push and production route checks; Vercel CLI auth denied sender settings read. Earlier revamp at `feature/client-revamp` and copy at `.preview/client-copy-before-story/`.
 - Objective: implement the agreed testimonials first draft, including public presentation and admin management. Owner: docs/testimonials-feature.md on feature/testimonials.
 - Status: Parent review active in the task order on feature/testimonials.
 - Completed: Separated the testimonials draft from the independent maintenance changes.
@@ -56,11 +56,11 @@ Accepted PCB redesign separates static snapshots, native desktop SVG and bounded
 | PCB artwork/rendering | Four new approved compositions; home repository-owned, studies Storage-owned | Preserve geometry/lens pairs, opaque diagrams and one responsive composition. |
 | Reveal motion | CSS first entrance; JS owns initially below-fold targets at 94% line | Preserve progressive enhancement, route rebinding and reduced motion. |
 | Admin/auth/contact | Implemented; full authenticated browser edit review pending | Local Resend key rejected; verify production sender/env. Gmail unbuilt. |
-| Identity/deployment | `https://freebirdworks.com`; `3886c8f` on `release/freebirdworks-domain` | Vercel `dpl_8wdR9ffUaKHVbuAeTPbN6mCAXkuv`; Next 16.3.7. Live canonical/OG, sitemap/robots, PCB gzip and old 307 verified. |
+| Identity/deployment | `https://freebirdworks.com`; `main` `c88a1de` | Vercel `dpl_2CyphmTEau9qecjzfzSs6y8HP2QZ`; Next 16.3.7. Live canonical/OG, sitemap/robots, PCB gzip and old 307 verified. |
 | Dependencies | Active Next16.3.7 matches pushed main; Zod4.6.7 and source-map-js1.2.2 retained | Pushed PCB route verified with one gzip layer and identity parity. |
-| Runtime/build | 2026-12-09 detached dev :3000 PID29292; :3001 stopped | LAN homepage, demo, 17 assets and PCB JSON healthy; four PCB routes verified Dec 8. Reinspect before process changes. |
-| Git/GitHub | Public `akashdas98/portfolio-nextjs`; Maintenance on main; draft on feature/testimonials | Native candidate removed locally on 2026-11-17; Upwork drafts ignored. No push or deployment. |
-| Main push gate | Fail-closed check of outgoing CMS dependencies | Testimonials code or migration requires a verified registry entry. |
+| Runtime/build | 2026-12-14 localhost dev :3000 PID20812 | Home and preview return 200; referenced CSS and JS load. Reinspect before process changes. |
+| Git/GitHub | Public `akashdas98/portfolio-nextjs`; domain release pushed to `main` | Revamp is uncommitted on `main`. Testimonials draft on its branch. Upwork drafts ignored. |
+| Main push gate | Fail-closed check of outgoing CMS dependencies | Domain release passed; tested merge tree with missing Testimonials status and pending branch both blocked. |
 | Future Work/products | Direction approved in principle, implementation deferred | `docs/work-and-products-overhaul.md`; start only when requested. |
 
 ## Known Issues

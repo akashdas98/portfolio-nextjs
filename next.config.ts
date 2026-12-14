@@ -17,6 +17,9 @@ const nextConfig: NextConfig = {
       bodySizeLimit: "32mb",
     },
   },
+  async redirects() {
+    return [{ source: "/client-preview", destination: "/", permanent: true }];
+  },
   async headers() {
     if (process.env.NODE_ENV !== "development") return [];
 

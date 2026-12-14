@@ -2,12 +2,14 @@ import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { z } from "zod";
 
+import { serviceTypes } from "@/lib/contact";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Enter your name.").max(100, "Name must be 100 characters or fewer."),
   email: z.string().trim().email("Enter a valid email address."),
   company: z.string().trim().max(150, "Company or project must be 150 characters or fewer.").optional().default(""),
+  serviceType: z.enum(serviceTypes, { error: "Choose a service type." }).optional(),
   message: z
     .string()
     .trim()
@@ -31,6 +33,7 @@ export async function POST(request: Request) {
   try {
     const data = schema.parse(await request.json());
     if (data.website) return NextResponse.json({ ok: true });
+    const serviceLine = data.serviceType ? `Service type: ${data.serviceType}` : "";
 
     const apiKey = process.env.RESEND_API_KEY;
     const to = process.env.CONTACT_TO_EMAIL;
@@ -50,7 +53,7 @@ export async function POST(request: Request) {
         email: data.email,
         company: data.company || null,
         budget: data.budget || null,
-        message: data.message,
+        message: serviceLine ? `${serviceLine}\n\n${data.message}` : data.message,
         source: "portfolio-contact-form",
         status: "new",
         priority: "normal",
@@ -73,6 +76,7 @@ export async function POST(request: Request) {
         `Name: ${data.name}`,
         `Email: ${data.email}`,
         `Company/project: ${data.company || "Not provided"}`,
+        ...(serviceLine ? [serviceLine] : []),
         `Budget: ${data.budget || "Not provided"}`,
         "",
         data.message,

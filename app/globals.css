@@ -902,8 +902,6 @@ p {
 }
 .public-circuit-page :is(
   .proof-strip,
-  .service-list,
-  .capability-list,
   .case-diagram-caption,
   .case-outcome-footer,
   .impact-metrics,
@@ -925,8 +923,6 @@ p {
 }
 .public-circuit-page :is(
   .proof-strip,
-  .service-list,
-  .capability-list,
   .case-diagram-caption,
   .case-outcome-footer,
   .impact-metrics,
@@ -972,8 +968,8 @@ p {
   box-shadow: none;
 }
 .public-circuit-page :is(
-  .service-row,
-  .capability-list > div,
+  .service-row:not(:last-child),
+  .capability-list > div:not(:last-child),
   .case-comparison-heading,
   .case-comparison-row:not(:last-child),
   .case-outcome-table thead tr > :first-child,
@@ -3046,15 +3042,15 @@ p {
   border-color: rgba(229, 240, 255, 0.2);
 }
 
-.service-list {
-  border-top: 1px solid var(--line);
+.service-row:not(:last-child),
+.capability-list > div:not(:last-child) {
+  border-bottom: 1px solid var(--line);
 }
 .service-row {
   display: grid;
   grid-template-columns: 70px 0.8fr 1.2fr;
   gap: var(--space-service-row-gap);
   padding: var(--space-service-row-y) 0;
-  border-bottom: 1px solid var(--line);
 }
 .service-number {
   color: var(--subtle);
@@ -3139,15 +3135,11 @@ p {
   margin: var(--space-principle-content) 0 0;
   color: var(--text);
 }
-.capability-list {
-  border-top: 1px solid var(--line);
-}
 .capability-list > div {
   display: grid;
   grid-template-columns: 0.4fr 1.6fr;
   gap: var(--space-capability-row-gap);
   padding: 24px 3px;
-  border-bottom: 1px solid var(--line);
 }
 .capability-list h3 {
   margin: 0;
@@ -3883,33 +3875,13 @@ p {
   .service-row > div:last-child {
     grid-column: 2;
   }
-  .service-list,
-  .capability-list {
-    border-top: 0;
-    box-shadow: none;
-  }
-  .public-circuit-page :is(.service-list, .capability-list)::before {
-    content: none;
-  }
-  .service-row:last-child {
+  .service-row:last-child,
+  .capability-list > div:last-child {
     padding-bottom: 0;
-    border-bottom: 0;
-    box-shadow: none;
-  }
-  .public-circuit-page .service-row:last-child::after {
-    content: none;
   }
   .principles {
     grid-template-columns: 1fr 1fr;
     margin-top: var(--space-section-heading-gap);
-  }
-  .capability-list > div:last-child {
-    padding-bottom: 0;
-    border-bottom: 0;
-    box-shadow: none;
-  }
-  .public-circuit-page .capability-list > div:last-child::after {
-    content: none;
   }
   .form-footer > .button-primary {
     margin-left: 8px;
@@ -4218,14 +4190,6 @@ p {
     row-gap: var(--space-service-row-mobile-gap);
     column-gap: 0;
   }
-  .service-row:last-child {
-    padding-bottom: 0;
-    border-bottom: 0;
-    box-shadow: none;
-  }
-  .public-circuit-page .service-row:last-child::after {
-    content: none;
-  }
   .service-row > div:last-child {
     grid-column: auto;
   }
@@ -4245,14 +4209,6 @@ p {
   }
   .capability-list > div {
     grid-template-columns: 1fr;
-  }
-  .capability-list > div:last-child {
-    padding-bottom: 0;
-    border-bottom: 0;
-    box-shadow: none;
-  }
-  .public-circuit-page .capability-list > div:last-child::after {
-    content: none;
   }
   .field-row {
     grid-template-columns: 1fr;
