@@ -11,18 +11,31 @@
   margin-top: var(--space-stack-sm);
 }
 
-.aboutLayout {
-  display: grid;
-  align-items: center;
-  gap: var(--space-section-heading-gap);
-}
-
 @media (width >= 800px) {
   .aboutLayout {
+    display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.5fr);
+    grid-template-rows: min-content min-content;
+    grid-template-areas: "heading portrait" "bio portrait";
+    align-content: center;
+    column-gap: var(--space-section-heading-gap);
+  }
+
+  .aboutHeading {
+    grid-area: heading;
+  }
+
+  .aboutCopyLayout {
+    display: contents;
+  }
+
+  .about {
+    grid-area: bio;
   }
 
   .portrait {
+    grid-area: portrait;
+    align-self: center;
     justify-self: end;
   }
 }
@@ -31,8 +44,8 @@
   max-width: 720px;
 }
 
-.about > p + p {
-  margin-top: var(--space-stack-sm);
+.about .aboutBio {
+  display: block;
 }
 
 .about > .action {
@@ -73,6 +86,34 @@
   border-width: 0 0 2px 2px;
 }
 
+@media (width < 800px) {
+  .aboutCopyLayout {
+    --about-portrait-size: clamp(108px, 35vw, 224px);
+    display: flow-root;
+    max-width: 720px;
+  }
+
+  .portrait,
+  .aboutBio :global(.circuit-text-underlay-shadow)::before {
+    float: inline-end;
+    inline-size: var(--about-portrait-size);
+    aspect-ratio: 1;
+    margin-inline-start: var(--space-inline-gap);
+    margin-block-end: var(--space-inline-gap);
+  }
+
+  /* The positioned shadow needs its own exclusion to match the visible lines. */
+  .aboutBio :global(.circuit-text-underlay-shadow)::before {
+    content: "";
+  }
+
+  .about > .action {
+    display: flex;
+    clear: both;
+    inline-size: fit-content;
+  }
+}
+
 .footer ~ :global(.site-footer) {
   display: none;
 }
@@ -83,8 +124,53 @@
   }
 }
 
+@media (max-width: 800px) {
+  .page :global(#who-its-for .capability-list > div) {
+    grid-template-columns: 1fr;
+    row-gap: var(--space-capability-stacked-row-gap);
+  }
+}
+
 @media (max-width: 480px) {
+  .aboutCopyLayout {
+    --about-portrait-size: min(39vw, 168px);
+  }
+
+  .action,
+  .about > .action,
+  .page :global(#contact .form-footer > .button-primary) {
+    inline-size: 100%;
+  }
+
+  .page :global(#contact .form-footer > .button-primary) {
+    margin-inline-start: 0;
+  }
+
   .page :global(.proof-strip) {
     column-gap: var(--space-inline-gap);
+  }
+
+  .page :global(#services .service-row) {
+    row-gap: 0;
+  }
+
+  .page :global(#services .service-row:first-child) {
+    padding-block-start: var(--space-service-first-row-mobile-top);
+  }
+
+  .page :global(#services .service-number) {
+    margin-block-end: var(--space-service-type-title-gap);
+  }
+
+  .page :global(#services .service-headline) {
+    display: none;
+  }
+
+  .page :global(#services .service-row h3) {
+    margin-block-end: 0;
+  }
+
+  .page :global(#services .service-row > div:last-child) {
+    margin-block-start: var(--space-service-body-mobile-gap);
   }
 }

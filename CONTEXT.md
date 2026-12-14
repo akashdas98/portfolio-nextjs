@@ -4,7 +4,7 @@ Updated: 2026-12-11. Read `AGENTS.md`.
 
 ## Current Task
 
-- Scroll fix live (`bb01391`); held-tile tests 47ms desktop/63ms mobile. Email migration sets `akash@freebirdworks.com` for links and notifications, with independent Supabase capture. Browser, mocked route and build passed. Vercel CLI refreshed; Resend sender test returned 403 unverified domain. Cloudflare DNS and release pending. Admin login separate.
+- Email migration live (`611ff3d`); delivery and admin capture confirmed. Local Services omits its intro, uses `/` in deliverables, and at ≤480px hides outcomes with independent 20px top/type/body spacing and zero title bottom margins. Mobile enquiry CTAs fill their containers. Who it’s for stacks at ≤800px with an 8px gap and keeps 24px last-row padding. About bio and circuit shadow wrap below 800px; CTA clears the portrait. At ≤480px the portrait is 39vw capped at 168px. Browser-verified wrap from 320px and at breakpoints. [Evidence gate](docs/agent/workflow.md#regression-evidence-gate) active.
 - Objective: implement the agreed testimonials first draft, including public presentation and admin management. Owner: docs/testimonials-feature.md on feature/testimonials.
 - Status: Parent review active in the task order on feature/testimonials.
 - Completed: Separated the testimonials draft from the independent maintenance changes.
@@ -55,10 +55,10 @@ Accepted PCB redesign separates static snapshots, native desktop SVG and bounded
 | Horecah promotion | verified complete | Same evidence; retired website action removed, published study retained. |
 | PCB artwork/rendering | Four new approved compositions; home repository-owned, studies Storage-owned | Preserve geometry/lens pairs, opaque diagrams and one responsive composition. |
 | Reveal motion | CSS first entrance; JS owns initially below-fold targets at 94% line | Preserve progressive enhancement, route rebinding and reduced motion. |
-| Admin/auth/contact | Implemented; full authenticated browser edit review pending | Local Resend key rejected; verify production sender/env. Gmail unbuilt. |
-| Identity/deployment | `https://freebirdworks.com`; `main` `bb01391` | Vercel `4huHebT9L9T3hPuXkCEMq3T8QQsJ`; Next 16.3.7. Homepage, case studies, PCB gzip and old 307 verified. |
+| Admin/auth/contact | Form capture verified live; mail sender updated | Confirm test inbox receipt and authenticated admin edits. Gmail sync unbuilt. |
+| Identity/deployment | `https://freebirdworks.com`; `main` `611ff3d` | Vercel `H1yx7pe1R8ZzFV9yrJ62R6ygYR2a`; Next 16.3.7. New homepage contact link verified. |
 | Dependencies | Active Next16.3.7 matches pushed main; Zod4.6.7 and source-map-js1.2.2 retained | Pushed PCB route verified with one gzip layer and identity parity. |
-| Runtime/build | 2026-12-14 localhost dev :3000 PID16240 | Home and 18 assets return 200 after clean restart. Reinspect before process changes. |
+| Runtime/build | 2026-12-14 localhost dev :3000 | Home and 18 assets verified after clean restart. Reinspect before process changes. |
 | Git/GitHub | Public `akashdas98/portfolio-nextjs`; revamp pushed to `main` | Testimonials draft on its branch. Upwork drafts ignored. |
 | Main push gate | Fail-closed check of outgoing CMS dependencies | Domain release passed; tested merge tree with missing Testimonials status and pending branch both blocked. |
 | Future Work/products | Direction approved in principle, implementation deferred | `docs/work-and-products-overhaul.md`; start only when requested. |
@@ -71,7 +71,7 @@ Accepted PCB redesign separates static snapshots, native desktop SVG and bounded
 
 - Nov10 dependency advisories fixed locally with fresh zero production audit; live deployment remains prior version until release. Next lint remains invalid; TypeScript baseUrl removed.
 - Mojibake was reported; read UTF-8 and distinguish terminal display before editing.
-- Local Resend credentials failed HTTP401; production sender/env and full admin login/edit browser verification pending. Direct email fallback preserved. Supabase historical success does not replace live evidence.
+- Resend sender and live test lead verified; user confirmed receipt. Authenticated admin edit review pending.
 - LAN uses intentional `192.168.0.*`; inspect actual listeners/assets/cache, never trust saved processes. .next is single-writer. Git access uses safe-directory, never ACL changes.
 - Current validated documents/seeds override older plans. No executable DB content; server-only secrets; admin requires ADMIN_EMAILS and matching RLS rows. Lifecycle checker cannot observe uncaptured work.
 
@@ -79,7 +79,7 @@ Accepted PCB redesign separates static snapshots, native desktop SVG and bounded
 
 Switch to feature/testimonials to resume at task 4. Review the local homepage at `/#testimonials`, then obtain approval before applying the remote migration. See the restart checkpoint in `docs/testimonials-feature.md`. Loading investigation remains deferred and unresolved.
 
-1. Retain production contact sender verification and full authenticated admin login/edit review as follow-up work; direct email fallback remains available.
+1. Review authenticated admin edits.
 2. Monitor renewed PCB crashes, blanking, drag lag or unacceptable zoom softness. First-paint correction is live verified; preserve atomic viewport publication before UI and belowfold preparation. See docs/releases/v2-pcb-first-paint.md.
 3. Keep Work/products and Gmail implementation deferred until explicitly requested.
 

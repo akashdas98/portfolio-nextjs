@@ -73,6 +73,12 @@ export function checkAgentMemory(root = repositoryRoot) {
     read(path);
     if (!agents.includes(`\`${path}\``)) errors.push(`Root does not route: ${path}`);
   }
+  if (!agents.includes("](docs/agent/workflow.md#regression-evidence-gate)")) {
+    errors.push("Root does not route regression work to the evidence gate");
+  }
+  if (!/^## Regression evidence gate\s*$/m.test(read("docs/agent/workflow.md"))) {
+    errors.push("Missing regression evidence gate in workflow guidance");
+  }
   // Root routing paths are literal code spans. Skip example commands and symbols.
   for (const [, path] of agents.matchAll(/`((?:docs\/|\.codex\/)[^`]+\.(?:md|mjs))`/g)) read(path);
   for (const path of ["portfolio-structure.md", "positioning.md", "scripts/check-agent-memory.mjs"]) read(path);

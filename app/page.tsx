@@ -20,6 +20,10 @@ const description = "Website redesigns, custom web apps, SaaS MVP development, C
 const heroEyebrow = "Website design & development";
 const heroTitle = "Let your website make the case for your business";
 const heroSummary = "When your site leaves people guessing, enquiries can stall. Give customers a clear next step and your team a way to follow through.";
+const aboutBio = [
+  "I’m a full-stack developer based in Kolkata, and I’ve spent the past six years building for the web. At The Sleep Company, I led the backend work that raised checkout delivery-date accuracy from 30% to 95%. I also built the system that helped the team capture 2.2 times as much lead activity each day.",
+  "Now I’m taking on projects independently. I like working directly with founders and teams, getting to know their business and building websites and web apps they can put to work.",
+];
 const servicePrompts = Object.fromEntries(packages.map(({ serviceType, prompt }) => [serviceType, prompt]));
 
 export const metadata: Metadata = {
@@ -77,14 +81,13 @@ export default async function Home({
           </div>
         </section>
 
-        <section id="services" className="case-section case-section-muted">
+        <section id="services" className="home-section home-section-muted">
           <div className="shell">
             <div className="section-heading split-heading reveal">
               <div>
                 <p className="eyebrow"><CircuitUnderlay size="compact">Services</CircuitUnderlay></p>
                 <h2><CircuitUnderlay size="heading">Build a custom web app, launch a SaaS MVP, or integrate your CRM</CircuitUnderlay></h2>
               </div>
-              <p><CircuitUnderlay>Start with what customers or staff need to do. Then choose what to build, connect, or fix.</CircuitUnderlay></p>
             </div>
             <div className="service-list">
               {packages.map((offer) => (
@@ -107,7 +110,7 @@ export default async function Home({
           </div>
         </section>
 
-        <section id="who-its-for" className="case-section">
+        <section id="who-its-for" className="home-section">
           <div className="shell">
             <div className="section-heading reveal">
               <p className="eyebrow"><CircuitUnderlay size="compact">Who it’s for</CircuitUnderlay></p>
@@ -141,26 +144,25 @@ export default async function Home({
           </div>
         </section>
 
-        <section id="about" className="case-section">
+        <section id="about" className="about-section">
           <div className={`shell reveal ${styles.aboutLayout}`}>
-            <div>
-              <div className="section-heading">
-                <p className="eyebrow"><CircuitUnderlay size="compact">About</CircuitUnderlay></p>
-                <h2><CircuitUnderlay size="heading">Hi, I’m Akash Das.</CircuitUnderlay></h2>
+            <div className={`section-heading ${styles.aboutHeading}`}>
+              <p className="eyebrow"><CircuitUnderlay size="compact">About</CircuitUnderlay></p>
+              <h2><CircuitUnderlay size="heading">Hi, I’m Akash Das.</CircuitUnderlay></h2>
+            </div>
+            <div className={styles.aboutCopyLayout}>
+              <div className={styles.portrait}>
+                <Image src={portrait} alt="Portrait of Akash Das" sizes="(max-width: 480px) min(39vw, 168px), (min-width: 800px) 392px, (min-width: 640px) 224px, 35vw" />
               </div>
               <div className={`about-copy ${styles.about}`}>
-                <p><CircuitUnderlay>I’m a full-stack developer based in Kolkata, and I’ve spent the past six years building for the web. At The Sleep Company, I led the backend work that raised checkout delivery-date accuracy from 30% to 95%. I also built the system that helped the team capture 2.2 times as much lead activity each day.</CircuitUnderlay></p>
-                <p><CircuitUnderlay>Now I’m taking on projects independently. I like working directly with founders and teams, getting to know their business and building websites and web apps they can put to work.</CircuitUnderlay></p>
+                <CircuitUnderlay className={styles.aboutBio} paragraphs={aboutBio} />
                 <a className={`button button-primary ${styles.action}`} href="#contact">Discuss Your Project</a>
               </div>
-            </div>
-            <div className={styles.portrait}>
-              <Image src={portrait} alt="Portrait of Akash Das" sizes="(min-width: 440px) 392px, 90vw" />
             </div>
           </div>
         </section>
 
-        <section className="case-section case-section-muted">
+        <section className="home-section home-section-muted">
           <div className="shell">
             <div className="section-heading reveal">
               <p className="eyebrow"><CircuitUnderlay size="compact">Technical scope</CircuitUnderlay></p>
@@ -177,7 +179,7 @@ export default async function Home({
           </div>
         </section>
 
-        <section id="contact" className="case-section">
+        <section id="contact" className="contact-section">
           <div className="shell contact-grid">
             <div className="contact-intro reveal">
               <p className="eyebrow"><CircuitUnderlay size="compact">Project enquiry</CircuitUnderlay></p>

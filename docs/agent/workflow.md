@@ -5,6 +5,38 @@ AGENTS owns economical execution guidance. Project AGENTS authorizes intelligent
 delegation/model selection and owns task routing and project boundaries. CONTEXT
 holds compact restart state; routed documents own detailed requirements/evidence.
 
+## Regression evidence gate
+
+This gate applies before presenting a regression diagnosis as fact, changing the
+code to fix it, or declaring it resolved. Record the evidence in the task thread
+or the existing checkpoint. Read-only investigation can proceed while evidence is
+missing.
+
+1. **Lock the scope and baseline.** Read the current request and corrections,
+   the affected rules, and the working-tree diff. Identify the reported element,
+   behavior, and layer, along with the last known-good revision and affected
+   revision or working tree. Separate existing user changes from the candidate
+   fix. When the request targets gaps within a section, preserve outer spacing.
+2. **Establish what changed.** Read the relevant code on both sides and trace
+   which rules actually apply. For layout, compare equivalent viewports and
+   measure the space between the named elements. Inspect their boxes, parent
+   gaps, margins, padding, and computed styles at the affected breakpoints. A
+   changed class name alone is insufficient evidence that a spacing rule is new.
+   Check separately when the rule was introduced and when the element began
+   using it. For motion, measure the reported interval and frame timing as needed.
+3. **Match the claim to the evidence.** A source diff supports claims about code.
+   A controlled comparison supports claims about observed behavior. State
+   hypotheses and unavailable evidence explicitly. If the real baseline or
+   reported environment is unavailable, label any substitute and limit the
+   conclusion to what it demonstrates.
+4. **Verify the requested outcome.** Fix the confirmed cause at the reported
+   layer. Repeat the original check after the edit and inspect the diff and
+   directly affected neighboring behavior before calling it fixed. Checking that
+   the new values appear is insufficient when the task is to preserve an
+   established layout. When a user correction invalidates the diagnosis, review
+   the prior edit, undo any out-of-scope changes, and restart from the corrected
+   observation.
+
 ## Runtime policy
 
 The active two-stage routing decision and the general upgrade entrypoint are in

@@ -39,7 +39,7 @@ skills only when applicable or requested, never the entire catalog.
 ## Always-active boundaries
 
 - Preserve senior full-stack, practical UI/UX-informed, end-to-end positioning; direct email fallback; accessibility; progressive enhancement; and existing required interactions.
-- Diagnose root causes with evidence before fixing. Reassess when evidence contradicts the diagnosis. Current code establishes implementation, explicit requirements establish intended behavior; neither stale prose nor accidental code silently overrides the other.
+- Follow the [regression evidence gate](docs/agent/workflow.md#regression-evidence-gate) before diagnosing or fixing regressions. Explicit requirements define intended behavior. Reassess when evidence contradicts the diagnosis.
 - Public project fallback is website-only. Public case-study routes require published Supabase data, `has_case_study`, and a validated document. Keep public reads anonymous and cached, and invalidate after admin mutations.
 - Case-study iteration is local-first. Database promotion requires explicit approval for that project. Once approved, completion requires verified database/Storage ownership of all project-specific content and layout, aligned seeds/migrations, and removal of local duplicates. No executable database content.
 - Gate `main` on CMS promotions required by the outgoing release. Record `awaiting user approval` in `CONTEXT.md` and `docs/agent/cms-promotion-status.json` on the feature branch and keep the status with its code or migration through merge. Only remote database/Storage verification may mark it `verified complete`. Keep the fail-closed pre-push gate installed.

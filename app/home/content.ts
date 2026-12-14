@@ -8,7 +8,7 @@ export const packages = [
     outcome: "Give prospects a clear way to enquire or get a first release in front of users.",
     description:
       "Website design and redesign, landing page development, customer portals, internal dashboards, and SaaS MVP development.",
-    deliverables: ["Service pages and landing pages", "CMS setup and lead capture", "Customer portals and dashboards", "APIs and databases", "User roles and permissions", "Launch and handover"],
+    deliverables: ["Service pages/landing pages", "CMS setup/lead capture", "Customer portals/dashboards", "APIs/databases", "User roles/permissions", "Launch/handover"],
     action: "Discuss a Build",
     prompt: "What would you like to build, and who’s it for?",
   },
@@ -20,7 +20,7 @@ export const packages = [
     outcome: "Send enquiries to sales and orders to fulfilment without copying details by hand.",
     description:
       "CRM lead routing, Shopify order sync, payment integration, and delivery estimates at checkout.",
-    deliverables: ["Lead routing and CRM sync", "Shopify and checkout", "Payment integration", "Workflow automation", "Custom APIs"],
+    deliverables: ["Lead routing/CRM sync", "Shopify/checkout", "Payment integration", "Workflow automation", "Custom APIs"],
     action: "Discuss an Integration",
     prompt: "What would you like to connect or automate?",
   },
@@ -33,7 +33,7 @@ export const packages = [
     outcome: "Help customers enquire or finish checkout, and keep campaign pages up to date.",
     description:
       "Page speed improvements, form and checkout repair, bug fixes, and ongoing maintenance for websites and web apps.",
-    deliverables: ["Website and app audits", "Page speed and bug fixes", "Form and checkout repair", "Campaign page updates", "Feature completion and development", "Software updates and release support"],
+    deliverables: ["Website/app audits", "Page speed/bug fixes", "Form/checkout repair", "Campaign page updates", "Feature completion/development", "Software updates/release support"],
     action: "Discuss Fixes or Support",
     prompt: "What would you like fixed or improved? A link helps.",
   },

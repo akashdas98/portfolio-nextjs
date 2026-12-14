@@ -83,11 +83,15 @@
   --space-service-row-y: 42px;
   --space-service-row-gap: var(--space-layout-gap-compact);
   --space-service-row-mobile-gap: var(--space-section-heading-gap);
+  --space-service-first-row-mobile-top: 20px;
+  --space-service-type-title-gap: 20px;
+  --space-service-body-mobile-gap: 20px;
   --space-about-grid-gap: var(--space-section-heading-gap);
   --space-impact-grid-gap: var(--space-section-heading-gap);
   --space-contact-grid-gap: var(--space-section-heading-gap);
   --space-contact-heading-copy-gap: 16px;
   --space-capability-row-gap: var(--space-card-padding);
+  --space-capability-stacked-row-gap: 8px;
   --space-principle-content: 52px;
   --space-case-back-gap: var(--space-stack-lg);
   --space-case-hero-gap: var(--space-layout-gap);
@@ -2472,10 +2476,14 @@ p {
 .lead-network-canvas.is-compact .lead-network-record > strong {
   padding-left: 0;
 }
-.case-section {
+.case-section,
+.home-section,
+.about-section,
+.contact-section {
   padding-block: var(--space-section-y);
 }
-.case-section-muted {
+.case-section-muted,
+.home-section-muted {
   --circuit-underlay-color: var(--surface);
   background: var(--surface);
 }
@@ -3090,11 +3098,6 @@ p {
   opacity: 0.62;
 }
 
-.about-section {
-  --circuit-underlay-color: var(--surface);
-  background: var(--surface);
-  padding-block: var(--space-section-y);
-}
 .about-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -3150,13 +3153,6 @@ p {
   margin: 0;
 }
 
-.contact-section {
-  --circuit-underlay-color: var(--surface);
-  background: var(--surface);
-  border-top: 1px solid var(--line);
-  padding-block: var(--space-section-y);
-  margin-bottom: 0
-}
 .contact-grid {
   display: grid;
   grid-template-columns: 0.85fr 1.15fr;
@@ -3876,7 +3872,7 @@ p {
     grid-column: 2;
   }
   .service-row:last-child,
-  .capability-list > div:last-child {
+  .capability-list:where(:not(#who-its-for *)) > div:last-child {
     padding-bottom: 0;
   }
   .principles {
@@ -4067,7 +4063,7 @@ p {
     --space-contact-grid-gap: var(--space-section-heading-gap);
     --space-contact-heading-copy-gap: var(--space-section-heading-gap);
     --space-project-meta-gap: 10px;
-    --space-capability-row-gap: 8px;
+    --space-capability-row-gap: var(--space-capability-stacked-row-gap);
     --space-service-row-y: 40px;
     --space-principle-content: 30px;
   }

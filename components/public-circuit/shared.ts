@@ -40,7 +40,7 @@ export type EnvelopeStop = {
 
 export const LENS_DIAMETER = 615;
 export const LENS_RADIUS = LENS_DIAMETER / 2;
-export const MUTED_SECTION_SELECTOR = ".case-section-muted, .selected-work-section, .about-section, .contact-section";
+export const MUTED_SECTION_SELECTOR = ".case-section-muted, .home-section-muted, .selected-work-section";
 export const IMPACT_SECTION_SELECTOR = ".case-impact-section";
 export const SPECIAL_IMPACT_SECTION_SELECTOR = '[data-circuit-impact-palette="dark-blue-pink"]';
 export const POINTER_TRAIL_DURATION = 560;
