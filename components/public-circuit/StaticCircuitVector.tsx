@@ -27,6 +27,7 @@ type StaticPalette = {
 const STATIC_DEPTH_OFFSET = 1;
 const STATIC_VECTOR_TILE_SIZE = 512;
 const STATIC_RASTER_MAX_PIXEL_RATIO = 3;
+const OFFSCREEN_RASTER_SCROLL_IDLE_MS = 120;
 const STATIC_SPECIAL_IMPACT_MAIN_COLOR = "#0c3264";
 const STATIC_MAIN_COLORS: StaticPalette = {
   base: "#0f1115",
@@ -123,6 +124,7 @@ export function StaticCircuitVector({
     let previousLayoutKey = "";
     const allocatedObjectUrls = new Set<string>();
     let checkViewport = () => {};
+    let lastScrollAt = -Infinity;
     const paintFrames = new Set<number>();
 
     async function renderLayout() {
@@ -190,6 +192,8 @@ export function StaticCircuitVector({
         }
       }
       const allTiles = [...tiles];
+      let snapshotTurn: Promise<unknown> = Promise.resolve();
+      const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
       const decoded = new Map<string, HTMLElement>();
       const published = new Set<string>();
       const key = (tile: { top: number; left: number }) => `${tile.top}:${tile.left}`;
@@ -216,7 +220,9 @@ export function StaticCircuitVector({
         if (version !== renderVersion || failed || !initialLayout) return;
         const visible = visibleTiles();
         if (!visible.every((tile) => decoded.has(key(tile)))) {
-          artElement.dataset.currentViewportState = "pending";
+          if (artElement.dataset.currentViewportState !== "pending") {
+            artElement.dataset.currentViewportState = "pending";
+          }
           publication += 1;
           pendingPublication = "";
           return;
@@ -268,6 +274,14 @@ export function StaticCircuitVector({
             );
             return distance(a) - distance(b) || a.top - b.top || a.left - b.left;
           });
+          const next = tiles[0];
+          const nextIsVisible = next.top < viewportTop + window.innerHeight &&
+            next.top + STATIC_VECTOR_TILE_SIZE > viewportTop;
+          if (!nextIsVisible && performance.now() - lastScrollAt < OFFSCREEN_RASTER_SCROLL_IDLE_MS) {
+            // Re-evaluate the viewport before claiming any background work.
+            await nextFrame();
+            continue;
+          }
           const selected = tiles.shift()!;
           activeTiles.add(key(selected));
           const { top, left } = selected;
@@ -341,6 +355,12 @@ export function StaticCircuitVector({
           let tileElement: HTMLElement = image;
           try {
             await image.decode();
+            if (artElement.dataset.viewportState === "ready") {
+              // Once content is visible, issue at most one snapshot per frame.
+              const turn = snapshotTurn.then(nextFrame);
+              snapshotTurn = turn;
+              await turn;
+            }
             if (version !== renderVersion || failed) {
               URL.revokeObjectURL(objectUrl);
               allocatedObjectUrls.delete(objectUrl);
@@ -410,7 +430,14 @@ export function StaticCircuitVector({
         return;
       }
 
-      artElement.replaceChildren(...tileElements);
+      // Startup may already have published some tiles. Leave those canvases
+      // mounted, and retire viewport publication once all tiles are present.
+      checkViewport = () => {};
+      if (initialLayout) {
+        artElement.append(...tileElements.filter((tile) => tile.parentNode !== artElement));
+      } else {
+        artElement.replaceChildren(...tileElements);
+      }
       afterPaint(() => {
         artElement.dataset.viewportState = "ready";
         artElement.dataset.currentViewportState = "ready";
@@ -440,7 +467,10 @@ export function StaticCircuitVector({
     const resizeObserver = new ResizeObserver(scheduleLayout);
     resizeObserver.observe(pageElement);
     window.addEventListener("resize", scheduleLayout);
-    const onScroll = () => checkViewport();
+    const onScroll = () => {
+      lastScrollAt = performance.now();
+      checkViewport();
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     scheduleLayout();
 

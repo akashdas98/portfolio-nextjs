@@ -229,13 +229,11 @@ export function PublicAnimations() {
     const initialRevealTargets = new Map<Element, number>();
     const queuedRevealTargets = new Set<Element>();
     const queuedCountTargets = new Set<Element>();
-    let viewportFallback: number | undefined;
+    let startupSettled = false;
     const startupGateSupported = gateSupported;
 
-    function viewportPending() {
-      return !startupFailed() && art?.getAttribute("data-viewport-state") !== "failed" &&
-        (art?.getAttribute("data-viewport-state") === "pending" ||
-          art?.getAttribute("data-current-viewport-state") === "pending");
+    function startupPending() {
+      return !startupFailed() && art?.dataset.viewportState === "pending";
     }
 
     function releaseInitialTargets() {
@@ -252,16 +250,8 @@ export function PublicAnimations() {
       });
     }
 
-    function flushViewportTargets(force = false) {
-      if (!force && viewportPending()) return;
-      if (viewportFallback !== undefined) window.clearTimeout(viewportFallback);
-      viewportFallback = undefined;
-      [...queuedRevealTargets].sort((first, second) =>
-        first.getBoundingClientRect().top - second.getBoundingClientRect().top,
-      ).forEach((element, index) => {
-        playRevealTarget(element, index * 70);
-        revealObserver.unobserve(element);
-      });
+    function flushStartupTargets() {
+      queuedRevealTargets.forEach(playRevealTarget);
       queuedRevealTargets.clear();
       queuedCountTargets.forEach((element) => {
         animateNumber(element);
@@ -270,29 +260,23 @@ export function PublicAnimations() {
       queuedCountTargets.clear();
     }
 
-    function awaitViewport() {
-      if (viewportFallback !== undefined) return;
-      viewportFallback = window.setTimeout(() => flushViewportTargets(true), pcbRevealFallbackMs);
-    }
-
     function onViewportReady() {
-      if (art?.dataset.viewportState !== "pending") {
-        clearStartupFallback();
-        if (!startupFailed() && publicMain) {
-          publicMain.dataset.pcbStartupState = art?.dataset.viewportState === "failed" ? "failed" : "ready";
-          if (art?.dataset.viewportState === "failed") publicMain.dataset.pcbStartupFailure = "artwork";
-        }
+      if (startupSettled || startupPending()) return;
+      startupSettled = true;
+      clearStartupFallback();
+      if (!startupFailed() && publicMain) {
+        publicMain.dataset.pcbStartupState = art?.dataset.viewportState === "failed" ? "failed" : "ready";
+        if (art?.dataset.viewportState === "failed") publicMain.dataset.pcbStartupFailure = "artwork";
       }
       releaseInitialTargets();
-      flushViewportTargets();
+      flushStartupTargets();
     }
 
     function failStartup() {
-      clearStartupFallback();
+      if (startupSettled) return;
       if (publicMain) publicMain.dataset.pcbStartupState = "failed";
       if (publicMain) publicMain.dataset.pcbStartupFailure = "deadline";
-      releaseInitialTargets();
-      flushViewportTargets(true);
+      onViewportReady();
     }
 
     function finishReveal(element: Element, animation: Animation) {
@@ -321,7 +305,8 @@ export function PublicAnimations() {
       revealAnimations.add(animation);
     }
 
-    function playRevealTarget(element: Element, delay: number) {
+    function playRevealTarget(element: Element) {
+      revealObserver.unobserve(element);
       if (element.getAttribute("data-revealed") === "true") return;
 
       let animation = preparedAnimations.get(element);
@@ -332,7 +317,6 @@ export function PublicAnimations() {
       }
 
       element.setAttribute("data-revealed", "true");
-      animation.effect?.updateTiming({ delay });
       animation.play();
 
       const activeAnimation = animation;
@@ -340,7 +324,7 @@ export function PublicAnimations() {
         activeAnimation,
         window.setTimeout(
           () => finishReveal(element, activeAnimation),
-          delay + 850,
+          850,
         ),
       );
       activeAnimation.finished.then(
@@ -351,25 +335,14 @@ export function PublicAnimations() {
 
     const revealObserver = new IntersectionObserver(
       (entries) => {
-        const entering = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort(
-            (first, second) =>
-              first.target.getBoundingClientRect().top -
-              second.target.getBoundingClientRect().top,
-          );
-
-        entries.filter((entry) => !entry.isIntersecting).forEach((entry) => {
-          queuedRevealTargets.delete(entry.target);
-        });
-        entering.forEach((entry, index) => {
-          if (viewportPending()) {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) {
+            queuedRevealTargets.delete(entry.target);
+          } else if (startupPending()) {
             queuedRevealTargets.add(entry.target);
-            awaitViewport();
-            return;
+          } else {
+            playRevealTarget(entry.target);
           }
-          playRevealTarget(entry.target, index * 70);
-          revealObserver.unobserve(entry.target);
         });
       },
       { rootMargin: "0px 0px -6% 0px", threshold: 0 },
@@ -379,9 +352,8 @@ export function PublicAnimations() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            if (viewportPending()) {
+            if (startupPending()) {
               queuedCountTargets.add(entry.target);
-              awaitViewport();
               return;
             }
             animateNumber(entry.target);
@@ -488,7 +460,7 @@ export function PublicAnimations() {
     const readinessObserver = new MutationObserver(onViewportReady);
     if (art) readinessObserver.observe(art, {
       attributes: true,
-      attributeFilter: ["data-viewport-state", "data-current-viewport-state"],
+      attributeFilter: ["data-viewport-state"],
     });
 
     const mutationObserver = new MutationObserver((records) => {
@@ -504,7 +476,6 @@ export function PublicAnimations() {
       mutationObserver.disconnect();
       readinessObserver.disconnect();
       publicMain.removeEventListener("pcb:viewport-ready", onViewportReady);
-      if (viewportFallback !== undefined) window.clearTimeout(viewportFallback);
       revealObserver.disconnect();
       countObserver.disconnect();
       revealFallbacks.forEach((fallback) => window.clearTimeout(fallback));
