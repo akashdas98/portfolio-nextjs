@@ -10,6 +10,7 @@ import { PublicCircuitBackground } from "@/components/PublicCircuitBackground";
 import { PublicCircuitPreload } from "@/components/PublicCircuitPreload";
 import { PublicStartupSkeleton } from "@/components/PublicLoadingSkeleton";
 import { getPublicProjects } from "@/lib/admin/data";
+import { CONTACT_EMAIL } from "@/lib/site";
 import portrait from "./home/akash-das.webp";
 import { audiences, capabilities, packages, projectCopy } from "./home/content";
 import styles from "./home/home.module.css";
@@ -19,7 +20,6 @@ const description = "Website redesigns, custom web apps, SaaS MVP development, C
 const heroEyebrow = "Website design & development";
 const heroTitle = "Let your website make the case for your business";
 const heroSummary = "When your site leaves people guessing, enquiries can stall. Give customers a clear next step and your team a way to follow through.";
-const email = "akash42662012@gmail.com";
 const servicePrompts = Object.fromEntries(packages.map(({ serviceType, prompt }) => [serviceType, prompt]));
 
 export const metadata: Metadata = {
@@ -41,8 +41,8 @@ export default async function Home({
     (offer) => offer.id === service || ("previousIds" in offer && offer.previousIds.some((id) => id === service)),
   );
   const emailHref = selectedPackage
-    ? `mailto:${email}?subject=${encodeURIComponent(selectedPackage.title)}`
-    : `mailto:${email}`;
+    ? `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(selectedPackage.title)}`
+    : `mailto:${CONTACT_EMAIL}`;
 
   return (
     <>
@@ -184,7 +184,7 @@ export default async function Home({
               <h2><CircuitUnderlay size="heading">{selectedPackage?.title ?? "What are you trying to make easier?"}</CircuitUnderlay></h2>
               <p><CircuitUnderlay>Tell me what customers or staff need to do and what’s getting in their way. I’ll follow up to discuss the first step, scope, and cost.</CircuitUnderlay></p>
               <div className="direct-links">
-                <a href={emailHref}><CircuitUnderlay size="compact">{email}</CircuitUnderlay></a>
+                <a href={emailHref}><CircuitUnderlay size="compact">{CONTACT_EMAIL}</CircuitUnderlay></a>
                 <a href="https://linkedin.com/in/akash291298" target="_blank" rel="noreferrer"><CircuitUnderlay size="compact">LinkedIn ↗</CircuitUnderlay></a>
               </div>
             </div>

@@ -3,6 +3,7 @@ import { Resend } from "resend";
 import { z } from "zod";
 
 import { serviceTypes } from "@/lib/contact";
+import { CONTACT_EMAIL } from "@/lib/site";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
 const schema = z.object({
@@ -36,38 +37,30 @@ export async function POST(request: Request) {
     const serviceLine = data.serviceType ? `Service type: ${data.serviceType}` : "";
 
     const apiKey = process.env.RESEND_API_KEY;
-    const to = process.env.CONTACT_TO_EMAIL;
     const from = process.env.CONTACT_FROM_EMAIL;
+    const supabase = createSupabaseAdminClient();
 
-    if (!apiKey || !to || !from) {
+    if (!supabase && (!apiKey || !from)) {
       return NextResponse.json(
         { error: "Contact form is not configured yet. Please email directly instead." },
         { status: 503 },
       );
     }
 
-    const supabase = createSupabaseAdminClient();
-    if (supabase) {
-      const { error: leadError } = await supabase.from("leads").insert({
-        name: data.name,
-        email: data.email,
-        company: data.company || null,
-        budget: data.budget || null,
-        message: serviceLine ? `${serviceLine}\n\n${data.message}` : data.message,
-        source: "portfolio-contact-form",
-        status: "new",
-        priority: "normal",
-      });
+    const lead = supabase?.from("leads").insert({
+      name: data.name,
+      email: data.email,
+      company: data.company || null,
+      budget: data.budget || null,
+      message: serviceLine ? `${serviceLine}\n\n${data.message}` : data.message,
+      source: "portfolio-contact-form",
+      status: "new",
+      priority: "normal",
+    });
 
-      if (leadError) {
-        console.error("Lead capture failed", leadError);
-      }
-    }
-
-    const resend = new Resend(apiKey);
-    await resend.emails.send({
+    const notification = apiKey && from ? new Resend(apiKey).emails.send({
       from,
-      to,
+      to: CONTACT_EMAIL,
       replyTo: data.email,
       subject: `New work enquiry from ${data.name}`,
       text: [
@@ -81,7 +74,21 @@ export async function POST(request: Request) {
         "",
         data.message,
       ].join("\n"),
-    });
+    }) : null;
+
+    const [captureResult, notificationResult] = await Promise.allSettled([lead, notification]);
+    const captureError = captureResult.status === "rejected" ? captureResult.reason : captureResult.value?.error;
+    const notificationError = notificationResult.status === "rejected"
+      ? notificationResult.reason
+      : notificationResult.value?.error;
+    if (captureError) console.error("Lead capture failed", captureError);
+    if (notificationError) console.error("Enquiry notification failed", notificationError);
+
+    const captured = captureResult.status === "fulfilled" && captureResult.value?.error === null;
+    const notified = notificationResult.status === "fulfilled" && Boolean(notificationResult.value?.data?.id);
+    if (!captured && !notified) {
+      return NextResponse.json({ error: "Message could not be sent. Please email directly." }, { status: 500 });
+    }
 
     return NextResponse.json({ ok: true });
   } catch (error) {

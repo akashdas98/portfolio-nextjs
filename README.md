@@ -56,15 +56,17 @@ production build, then clear `.next` again before returning to development.
 
 ## Contact form
 
-The form uses Resend for email delivery. Copy `.env.example` to `.env.local` and add:
+The form saves enquiries to the Supabase leads table shown in the admin panel.
+Resend sends a notification to `akash@freebirdworks.com`, the same address as
+the direct email link. Copy `.env.example` to `.env.local` and add:
 
 ```env
 RESEND_API_KEY=your_key
-CONTACT_TO_EMAIL=akash42662012@gmail.com
-CONTACT_FROM_EMAIL=Portfolio Work Leads <your_verified_sender@example.com>
+CONTACT_FROM_EMAIL=Portfolio Work Leads <notifications@freebirdworks.com>
 ```
 
-Without these values, the site remains usable and the direct email link still works.
+Set `CONTACT_FROM_EMAIL` to an address on a verified Resend sending domain.
+Supabase capture continues when Resend is unavailable or omitted.
 
 ## Admin panel
 
